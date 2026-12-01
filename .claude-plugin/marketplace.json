@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "motion-video-skills",
-  "description": "Claude Code plugins for making narrated product and UI motion videos with HyperFrames.",
+  "description": "Claude Code plugins for making motion videos and editing footage with HyperFrames.",
   "owner": {
     "name": "Trent Walker"
   },
@@ -12,7 +12,7 @@
     {
       "name": "motion-video",
       "source": "./motion-video",
-      "description": "Make narrated, product-UI motion videos with Claude Code and HyperFrames: brief to script, voiceover, sound bed, animated composition, QA and a 60fps MP4. Includes square-loop and 16:9 explainer templates.",
+      "description": "Make narrated product and UI motion videos, and edit footage into tutorials, captioned clips and event highlights, with Claude Code and HyperFrames. Includes local voiceover, sound beds, a review editor for timed notes, QA checks and two templates.",
       "author": {
         "name": "Trent Walker"
       },

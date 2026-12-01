@@ -1,12 +1,12 @@
 {
   "name": "motion-video",
   "version": "0.11.0",
-  "description": "Make narrated, product-UI motion videos with Claude Code and HyperFrames: brief to script, voiceover, sound bed, animated composition, QA and a 60fps MP4.",
+  "description": "Make narrated product and UI motion videos, and edit footage into tutorials, captioned clips and event highlights, with Claude Code and HyperFrames. Includes local voiceover, sound beds, a review editor for timed notes, QA checks and two templates.",
   "author": {
     "name": "Trent Walker"
   },
-  "homepage": "https://github.com/tjdotwal/motion-video-skills",
-  "repository": "https://github.com/tjdotwal/motion-video-skills",
+  "homepage": "https://github.com/Hypelocal-Dev/motion-video-skills",
+  "repository": "https://github.com/Hypelocal-Dev/motion-video-skills",
   "license": "MIT",
   "keywords": [
     "video",
