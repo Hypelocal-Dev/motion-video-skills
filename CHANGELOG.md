@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. Versions follow
 [Semantic Versioning](https://semver.org). This file is maintained by release-please.
 
+## [0.12.0](https://github.com/Hypelocal-Dev/motion-video-skills/compare/v0.11.0...v0.12.0) (2026-12-01)
+
+
+### Features
+
+* add a house style with Allo as the default typeface ([#33](https://github.com/Hypelocal-Dev/motion-video-skills/issues/33)) ([ca8fe09](https://github.com/Hypelocal-Dev/motion-video-skills/commit/ca8fe0984761a241ccae0eed582d9b72b07ccb2d))
+
 ## [0.11.0](https://github.com/Hypelocal-Dev/motion-video-skills/compare/v0.10.0...v0.11.0) (2026-11-26)
 
 
