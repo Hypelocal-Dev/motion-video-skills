@@ -1,11 +1,12 @@
 # motion-video-skills
 
-[![CI](https://github.com/tjdotwal/motion-video-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/tjdotwal/motion-video-skills/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/tjdotwal/motion-video-skills?sort=semver)](https://github.com/tjdotwal/motion-video-skills/releases)
+[![CI](https://github.com/Hypelocal-Dev/motion-video-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Hypelocal-Dev/motion-video-skills/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Hypelocal-Dev/motion-video-skills?sort=semver)](https://github.com/Hypelocal-Dev/motion-video-skills/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Make narrated motion videos with Claude Code: landing-page heroes, product explainers and
-social cuts. You bring a brief. Claude writes or takes the script, generates the voiceover
+social cuts. Edit your own footage, too: long screen recordings into tutorials, and long
+videos into captioned clips and event highlights. For a new video, you bring a brief. Claude writes or takes the script, generates the voiceover
 locally, builds the sound bed, animates the product UI in HTML and renders a 60fps MP4
 with [HyperFrames](https://github.com/heygen-com/hyperframes). It checks the result
 before you see it.
@@ -15,7 +16,7 @@ before you see it.
 </p>
 
 The `square-loop` template, rendered unedited. Full-quality renders of both templates are
-attached to every [release](https://github.com/tjdotwal/motion-video-skills/releases).
+attached to every [release](https://github.com/Hypelocal-Dev/motion-video-skills/releases).
 
 ## What you get
 
@@ -60,7 +61,7 @@ HyperFrames marketplace fails with `git-lfs: command not found`.
 
 ```text
 /plugin marketplace add heygen-com/hyperframes
-/plugin marketplace add tjdotwal/motion-video-skills
+/plugin marketplace add Hypelocal-Dev/motion-video-skills
 /plugin install motion-video@motion-video-skills
 ```
 
@@ -86,7 +87,7 @@ npx skills add petergyang/no-ai-slop --skill no-ai-slop --global --yes
 The scripts work on their own. Clone the repo and run setup:
 
 ```sh
-git clone https://github.com/tjdotwal/motion-video-skills.git
+git clone https://github.com/Hypelocal-Dev/motion-video-skills.git
 cd motion-video-skills/motion-video/scripts
 ./setup.sh && ./doctor.sh
 ./new_video.py square-loop ~/videos/my-first-video
@@ -184,6 +185,7 @@ in the folder, or `/references grain` to search it.
 | `clips_find.py` | Print a transcript as timed lines; contact sheet per planned clip |
 | `clips_make.py` | Build and render one captioned HyperFrames project per clip |
 | `clips_speakers.py`, `clips_transients.py` | Who's talking when (for speaker pans); impact sounds for montages |
+| `clips_track.py` | Follow the action in event footage so the crop stays on it |
 
 ## Repository layout
 
