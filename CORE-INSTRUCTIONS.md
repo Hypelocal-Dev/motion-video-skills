@@ -2,7 +2,7 @@
 type: session-protocol
 title: Core Instructions
 description: Session protocol, workflow rules and phased roadmap for motion-video-skills.
-timestamp: 2026-12-01T19:54:30Z
+timestamp: 2026-12-01T20:06:06Z
 ---
 
 # Core Instructions: motion-video-skills Development
@@ -121,13 +121,13 @@ Build in this order. Finish most of a phase before you start the next. If a late
 
 ### Phase 2: House Style
 
-- [ ] Write the house-style rules file, with the scope order: brand kit first, rebuilt client UI second, house style last
-- [ ] Link the rules from the skills that design on screen: `motion-video`, `tutorial-edit` and `clips`
-- [ ] Bundle Allo (`AlloVariableFriendly.woff2` and its OFL license) and make it the default face in the templates and the tutorial and clips themes
-- [ ] Add a style check script and run it from the `video-qa` loop
-- [ ] Render both templates, one tutorial and one event clip in Allo, and read their contact sheets
-- [ ] Add the house-style rules to [CONVENTIONS.md](CONVENTIONS.md) and [CODE-REVIEW.md](CODE-REVIEW.md)
-- [ ] Code review via [CODE-REVIEW.md](CODE-REVIEW.md)
+- [x] Write the house-style rules file, with the scope order: brand kit first, rebuilt client UI second, house style last
+- [x] Link the rules from the skills that design on screen: `motion-video`, `tutorial-edit` and `clips`
+- [x] Bundle Allo (`AlloVariableFriendly.woff2` and its OFL license) and make it the default face in the templates and the tutorial and clips themes
+- [x] Add a style check script and run it from the `video-qa` loop
+- [x] Render both templates, one tutorial and one event clip in Allo, and read their contact sheets
+- [x] Add the house-style rules to [CONVENTIONS.md](CONVENTIONS.md) and [CODE-REVIEW.md](CODE-REVIEW.md)
+- [x] Code review via [CODE-REVIEW.md](CODE-REVIEW.md)
 
 ### Phase 3: Editor Restyle
 

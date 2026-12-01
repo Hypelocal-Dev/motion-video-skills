@@ -23,7 +23,9 @@ picking moments.
   covers. Otherwise any video works.
 - **Word timings.** If there's no transcript yet: `npx hyperframes transcribe <video> -d <dir>`.
 - **Brand.** Use the project's `brand/theme.json` if there is one. If not, ask for brand
-  colors or a saved kit (`tutorial_new.py brand-list`), the same as tutorial-edit.
+  colors or a saved kit (`tutorial_new.py brand-list`), the same as tutorial-edit. With no
+  brand fonts, clips use the house face, Allo, and the rest of
+  `<base dir>/../motion-video/references/house-style.md`.
 - **Format.** Default 9:16. Ask only if the destination isn't clear.
 
 ## 2. Pick the mode

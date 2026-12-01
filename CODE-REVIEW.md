@@ -2,7 +2,7 @@
 type: quality-gate
 title: Code Review
 description: Structured post-phase code review prompt for motion-video-skills.
-timestamp: 2026-12-01T19:54:30Z
+timestamp: 2026-12-01T20:06:06Z
 ---
 
 # Code Review: motion-video-skills
@@ -23,7 +23,7 @@ Use this prompt for a structured review after each development phase. Give the r
 **Reviewer input format:**
 
 ```text
-Phase: [number] — [name]
+Phase: [number], [name]
 Files: [list of file paths created or changed]
 ```
 
@@ -148,6 +148,18 @@ Skip this section if the phase changed no composition, template or composition g
 
 ---
 
+## 5b. Domain Review: House Style
+
+Skip this section if the phase changed no template, composition generator or on-screen text.
+
+- [ ] The design follows `house-style.md`, or a brand kit or rebuilt product UI explains the difference
+- [ ] Templates use the bundled Allo copy, and `scripts/validate.py` confirms it matches `motion-video/fonts/`
+- [ ] Templates and generators use weights 400 and 700 only; a brand-controlled weight sits in a theme key
+- [ ] No em dash appears in on-screen text, script defaults or examples
+- [ ] `style_check.py` passes on both templates
+
+---
+
 ## 6. Infrastructure Review: Dependencies, Releases and CI
 
 Skip this section if no manifest, workflow, config or bundled third-party file changed.
@@ -208,7 +220,7 @@ General checks beyond the project rules.
 After you finish all sections that apply, write the review in this exact format:
 
 ```text
-# Code Review — Phase [N]: [Name]
+# Code Review: Phase [N], [Name]
 
 **Date:** YYYY-MM-DD
 **Files reviewed:** [count]
@@ -221,13 +233,13 @@ After you finish all sections that apply, write the review in this exact format:
 ## Findings
 
 ### Critical (must fix before proceeding)
-- [ ] [file:line] — The problem and why it matters
+- [ ] [file:line]: The problem and why it matters
 
 ### Important (should fix, not blocking)
-- [ ] [file:line] — The problem and the fix
+- [ ] [file:line]: The problem and the fix
 
 ### Minor (nice to have)
-- [ ] [file:line] — The problem and a suggestion
+- [ ] [file:line]: The problem and a suggestion
 
 ### Positive
 - What was done well
@@ -240,6 +252,7 @@ After you finish all sections that apply, write the review in this exact format:
 | Security Audit | PASS/FAIL | ... |
 | Skills and Commands | PASS/FAIL/N/A | ... |
 | Compositions and Templates | PASS/FAIL/N/A | ... |
+| House Style | PASS/FAIL/N/A | ... |
 | Infrastructure | PASS/FAIL/N/A | ... |
 | Test Coverage | PASS/FAIL/N/A | ... |
 | Code Quality | PASS/FAIL | ... |

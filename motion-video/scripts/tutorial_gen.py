@@ -27,9 +27,10 @@ import sys
 THEME = {  # neutral defaults; override any key in plan["theme"] (e.g. from the client's brand guide)
     "ink": "#455CFF", "deep": "#1A33AF", "paper": "#F6F8FF", "line": "#D9E8FF", "dark": "#1F1F2B",
     "soft": "#9696AE", "warn": "#E5484D", "bg": "#E9EEFF", "chip_label": "#8FA0FF",
-    "head_font": "Poppins", "body_font": "Inter", "note_font_file": "assets/fonts/caveat-latin.woff2",
+    "head_font": "Allo", "body_font": "Allo", "note_font_file": "assets/fonts/caveat-latin.woff2",
     "wordmark": "", "logo": "", "logo_on_dark": "",
 }
+ALLO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "AlloVariableFriendly.woff2")
 E = html.escape
 
 
@@ -68,17 +69,23 @@ class Build:
         t = self.t
         faces = "".join(f"@font-face {{ font-family: '{fam}'; src: url('{src}') format('woff2'); }}\n"
                         for fam, src in t.get("font_files", {}).items())
+        if "Allo" in (t["head_font"], t["body_font"]) and "Allo" not in t.get("font_files", {}):  # the house face ships with the plugin
+            dst = os.path.join(self.edit, "assets", "fonts", os.path.basename(ALLO))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(ALLO):
+                shutil.copy2(ALLO, dst)
+            faces += "@font-face { font-family: 'Allo'; src: url('assets/fonts/AlloVariableFriendly.woff2') format('woff2'); font-weight: 100 900; }\n"
         return f"""
 {faces}@font-face {{ font-family: 'Hand'; src: url('{t['note_font_file']}') format('woff2'); font-weight: 400 700; }}
 #root {{ position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; font-family: {t['body_font']}, sans-serif; color: {t['dark']}; }}
 .paper {{ background: {t['paper']}; }}
 .dots {{ background-image: radial-gradient({t['line']} 1.6px, transparent 1.6px); background-size: 34px 34px; }}
 .head {{ font-family: {t['head_font']}, sans-serif; }}
-.note {{ font-family: 'Hand', cursive; color: {t['ink']}; font-weight: 600; }}
-.label {{ font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 24px; color: {t['ink']}; }}
+.note {{ font-family: 'Hand', cursive; color: {t['ink']}; font-weight: 700; }}
+.label {{ font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 24px; color: {t['ink']}; }}
 .card {{ position: absolute; background: {t['paper']}; border-radius: 28px; box-shadow: 0 30px 80px rgba(20,24,60,.28); }}
 .chip {{ position: absolute; display: flex; align-items: center; gap: 18px; padding: 20px 30px; border-radius: 999px;
-  background: {t['dark']}f0; color: {t['paper']}; font: 500 32px/1.2 {t['body_font']}, sans-serif; box-shadow: 0 16px 40px rgba(10,10,30,.35); }}
+  background: {t['dark']}f0; color: {t['paper']}; font: 400 32px/1.2 {t['body_font']}, sans-serif; box-shadow: 0 16px 40px rgba(10,10,30,.35); }}
 .chip b {{ font-weight: 700; letter-spacing: .1em; font-size: 22px; color: {t['chip_label']}; text-transform: uppercase; }}
 .chip.warn b {{ color: {t['warn']}; }}
 svg .ink {{ fill: none; stroke: {t['ink']}; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }}
@@ -124,7 +131,7 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
         logo = (t.get("logo_on_dark") or t.get("logo")) if on_dark else t.get("logo")
         if logo:
             return f'<img src="{E(logo)}" style="height:{size * 1.3}px;width:auto" alt="{E(t["wordmark"])}" />'
-        return f'<span class="head" style="font-weight:600;font-size:{size}px;color:{color};letter-spacing:-.02em">{E(t["wordmark"])}</span>'
+        return f'<span class="head" style="font-weight:700;font-size:{size}px;color:{color};letter-spacing:-.02em">{E(t["wordmark"])}</span>'
 
     # ------------------------------------------------------------------ agenda
     def agenda_list(self, current: int | None, left: int = 1060, top: int = 250) -> str:
@@ -137,8 +144,8 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
 
     def agenda_css(self) -> str:
         t = self.t
-        return f""".agl .ar{{display:flex;align-items:center;gap:26px;height:84px;padding:0 26px;border-radius:20px;margin-bottom:10px;font:600 36px {t['body_font']};color:{t['dark']}}}
-.agl .an{{flex:none;width:58px;height:58px;border-radius:50%;border:3px solid {t['ink']};color:{t['ink']};font:600 24px {t['head_font']};display:flex;align-items:center;justify-content:center}}
+        return f""".agl .ar{{display:flex;align-items:center;gap:26px;height:84px;padding:0 26px;border-radius:20px;margin-bottom:10px;font:700 36px {t['body_font']};color:{t['dark']}}}
+.agl .an{{flex:none;width:58px;height:58px;border-radius:50%;border:3px solid {t['ink']};color:{t['ink']};font:700 24px {t['head_font']};display:flex;align-items:center;justify-content:center}}
 .agl .ar.done,.agl .ar.next{{color:{t['soft']}}}.agl .ar.done .an{{background:{t['line']};border-color:{t['line']};font-size:28px}}
 .agl .ar.next .an{{border-color:{t['line']};color:{t['soft']}}}
 .agl .ar.now{{background:{t['ink']};color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.18)}}.agl .ar.now .an{{background:#fff;border-color:#fff;color:{t['ink']}}}"""
@@ -148,7 +155,7 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
         body = f"""        <div class="paper dots" style="position:absolute;inset:0"></div>
         <div class="wrap" style="position:absolute;inset:0">
           <div class="kick label" style="position:absolute;left:150px;top:250px">{E(o.get('kicker', ''))}</div>
-          <h1 class="t1 head" style="position:absolute;left:146px;top:300px;width:800px;margin:0;font-weight:600;font-size:86px;line-height:1.08;letter-spacing:-.02em">{E(o['title'])}</h1>
+          <h1 class="t1 head" style="position:absolute;left:146px;top:300px;width:800px;margin:0;font-weight:700;font-size:86px;line-height:1.08;letter-spacing:-.02em">{E(o['title'])}</h1>
           <div class="t2 note" style="position:absolute;left:156px;top:610px;font-size:56px;transform:rotate(-2deg);transform-origin:left">{E(o.get('note', ''))}</div>
           <div class="wm" style="position:absolute;left:150px;top:860px">{self.wordmark(36, self.t['dark'])}</div>
           <div class="cov label" style="position:absolute;left:1086px;top:196px">{E(o.get('list_label', "What we'll cover"))}</div>
@@ -174,9 +181,9 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
         width = 820 if has_list else 1500
         body = f"""        <div class="paper dots" style="position:absolute;inset:0"></div>
         <div style="position:absolute;left:150px;top:0;bottom:0;width:{width}px;display:flex;flex-direction:column;justify-content:center">
-          <div class="num head" style="font-weight:600;font-size:220px;line-height:1;color:{self.t['deep']};letter-spacing:-.04em">{step:02d}</div>
+          <div class="num head" style="font-weight:700;font-size:220px;line-height:1;color:{self.t['deep']};letter-spacing:-.04em">{step:02d}</div>
           <div class="bar" style="width:120px;height:8px;border-radius:4px;background:{self.t['ink']};margin:26px 0 30px 6px"></div>
-          <h2 class="ttl head" style="margin:0;font-weight:600;font-size:88px;line-height:1.06;letter-spacing:-.02em">{E(o.get('title') or self.agenda[step - 1])}</h2>
+          <h2 class="ttl head" style="margin:0;font-weight:700;font-size:88px;line-height:1.06;letter-spacing:-.02em">{E(o.get('title') or self.agenda[step - 1])}</h2>
           <div class="nt note" style="font-size:56px;margin-top:22px;transform:rotate(-2deg);transform-origin:left">{E(o.get('note', ''))}</div>
         </div>
         {self.agenda_list(step, 1060, 255) if has_list else ''}"""
@@ -199,8 +206,8 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
         lines = "".join(f'<div style="overflow:hidden"><div class="qi">{line}</div></div>' for line in o["lines"])  # may hold <span class="hl">
         body = f"""        <div style="position:absolute;inset:0;background:{t['dark']}"></div>
         <div class="glow" style="position:absolute;width:1300px;height:1300px;left:-300px;top:-200px;border-radius:50%;background:radial-gradient(circle,{t['ink']}73,{t['ink']}00 65%)"></div>
-        <div class="qm head" style="position:absolute;left:150px;top:150px;font-size:220px;line-height:1;color:{t['ink']};font-weight:600">&ldquo;</div>
-        <div class="head" style="position:absolute;left:150px;top:330px;width:1600px;font-weight:600;font-size:92px;line-height:1.12;color:{t['paper']};letter-spacing:-.02em">{lines}</div>
+        <div class="qm head" style="position:absolute;left:150px;top:150px;font-size:220px;line-height:1;color:{t['ink']};font-weight:700">&ldquo;</div>
+        <div class="head" style="position:absolute;left:150px;top:330px;width:1600px;font-weight:700;font-size:92px;line-height:1.12;color:{t['paper']};letter-spacing:-.02em">{lines}</div>
         <div class="nt note" style="position:absolute;left:156px;top:820px;font-size:56px;color:{t['chip_label']};transform:rotate(-2deg)">{E(o.get('note', ''))}</div>"""
         hi = o.get("hi_at", 1.5)
         sc = f"""          tl.fromTo("#root", {{opacity:0}}, {{opacity:1, duration:.35}}, 0);
@@ -222,7 +229,7 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
         for i, b in enumerate(o["beats"]):
             size = b.get("size", 150)
             color = t["chip_label"] if b.get("accent") else t["paper"]
-            lines += (f'<div class="k k{i} head" style="font-weight:600;font-size:{size}px;line-height:1.08;letter-spacing:-.02em;'
+            lines += (f'<div class="k k{i} head" style="font-weight:700;font-size:{size}px;line-height:1.08;letter-spacing:-.02em;'
                       f'color:{color};margin-top:{b.get("gap", 0)}px">{E(b["text"])}</div>')
         body = f'        <div style="position:absolute;inset:0;background:{t["dark"]}"></div>\n        <div style="position:absolute;left:150px;top:300px;width:1600px">{lines}</div>'
         sc = '          tl.fromTo("#root", {opacity:0}, {opacity:1, duration:.25}, 0);\n'
@@ -241,7 +248,7 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
         body = f"""        <div style="position:absolute;inset:0;background:{t['dark']}"></div>
         <div class="glow" style="position:absolute;width:1500px;height:1500px;left:210px;top:-200px;border-radius:50%;background:radial-gradient(circle,{t['ink']}80,{t['ink']}00 62%)"></div>
         <div class="wm" style="position:absolute;left:0;right:0;top:470px;text-align:center">{self.wordmark(76, t['paper'], on_dark=True)}</div>
-        <div class="cta" style="position:absolute;left:0;right:0;top:620px;text-align:center;font:500 36px {t['body_font']};color:{t['soft']}">{E(o.get('cta', ''))}</div>"""
+        <div class="cta" style="position:absolute;left:0;right:0;top:620px;text-align:center;font:400 36px {t['body_font']};color:{t['soft']}">{E(o.get('cta', ''))}</div>"""
         sc = """          tl.fromTo("#root", {opacity:0}, {opacity:1, duration:.4}, 0);
           tl.fromTo(".wm", {opacity:0, y:20, scale:.9}, {opacity:1, y:0, scale:1, duration:.6, ease:"back.out(1.5)"}, .2);
           tl.fromTo(".cta", {opacity:0}, {opacity:1, duration:.5}, .8);
@@ -261,13 +268,13 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
             at, text, subtext = (it + ["", ""])[:3] if isinstance(it, list) else (it["t"], it["text"], it.get("sub", ""))
             bg, fg, mark = (("#FFE7E8", t["warn"], "!") if alert else (t["ink"], "#fff", str(i + 1)))
             badge = (f'<div class="bd" style="flex:none;width:50px;height:50px;border-radius:50%;background:{bg};color:{fg};'
-                     f'font:600 26px {t["head_font"]};display:flex;align-items:center;justify-content:center">{mark}</div>')
-            sub_html = f'<div style="font:500 23px/1.35 {t["body_font"]};color:#5B5B73;margin-top:6px">{E(subtext)}</div>' if subtext else ""
+                     f'font:700 26px {t["head_font"]};display:flex;align-items:center;justify-content:center">{mark}</div>')
+            sub_html = f'<div style="font:400 23px/1.35 {t["body_font"]};color:#5B5B73;margin-top:6px">{E(subtext)}</div>' if subtext else ""
             rows += (f'<div class="row r{i}" style="display:flex;gap:22px;align-items:flex-start;margin-top:26px">{badge}'
-                     f'<div><div style="font:600 31px/1.25 {t["body_font"]}">{E(text)}</div>{sub_html}</div></div>')
+                     f'<div><div style="font:700 31px/1.25 {t["body_font"]}">{E(text)}</div>{sub_html}</div></div>')
         body = f"""        <div class="card pnl" style="left:1150px;top:90px;width:680px;height:860px;padding:56px 54px;box-sizing:border-box">
           <div class="label">{E(o.get('kicker', ''))}</div>
-          <div class="head" style="font-weight:600;font-size:52px;line-height:1.1;margin-top:14px;letter-spacing:-.015em">{E(o['title'])}</div>
+          <div class="head" style="font-weight:700;font-size:52px;line-height:1.1;margin-top:14px;letter-spacing:-.015em">{E(o['title'])}</div>
           <div style="height:2px;background:{t['line']};margin-top:28px"></div>
           {rows}
         </div>"""
@@ -286,13 +293,13 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
     def o_stat(self, cid: str, o: dict) -> None:
         start, dur, t = o["start"], o["dur"], self.t
         rows = "".join(
-            f'<div class="sr s{i}" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-top:2px solid {t["line"]};font:600 30px {t["body_font"]}">'
+            f'<div class="sr s{i}" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-top:2px solid {t["line"]};font:700 30px {t["body_font"]}">'
             f'<span>{E(a)}</span><span style="color:{t["ink"]}">{E(b)}</span></div>' for i, (_, a, b) in enumerate(o.get("rows", [])))
         body = f"""        <div class="card pnl" style="left:1150px;top:90px;width:680px;height:860px;padding:56px 54px;box-sizing:border-box">
           <div class="label">{E(o.get('kicker', ''))}</div>
           <div style="display:flex;align-items:baseline;gap:18px;margin-top:20px">
-            <div class="big head" style="font-weight:600;font-size:210px;line-height:.95;color:{t['deep']};letter-spacing:-.04em">{o['value']}</div>
-            <div class="head" style="font-weight:600;font-size:46px">{E(o.get('unit', ''))}</div></div>
+            <div class="big head" style="font-weight:700;font-size:210px;line-height:.95;color:{t['deep']};letter-spacing:-.04em">{o['value']}</div>
+            <div class="head" style="font-weight:700;font-size:46px">{E(o.get('unit', ''))}</div></div>
           <div class="note hlt" style="font-size:50px;margin:18px 0 26px;transform:rotate(-1.5deg)">{E(o.get('note', ''))}</div>
           {rows}
         </div>"""
@@ -367,9 +374,9 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
                 gap = xs[i + 1] - x
                 g += (f'<path class="ink d ar{i}" pathLength="1" d="M{x + 150} 520 C {x + gap * .4} 490, {x + gap * .6} 550, '
                       f'{x + gap - 160} 520 M{x + gap - 182} 500 L{x + gap - 158} 520 L{x + gap - 182} 542"/>')
-            labs += f'<div class="lb lb{i}" style="position:absolute;left:{x - 260}px;width:520px;top:660px;text-align:center;font:600 40px/1.2 {self.t["body_font"]}">{E(lab)}</div>'
+            labs += f'<div class="lb lb{i}" style="position:absolute;left:{x - 260}px;width:520px;top:660px;text-align:center;font:700 40px/1.2 {self.t["body_font"]}">{E(lab)}</div>'
         body = f"""        <div class="paper dots" style="position:absolute;inset:0"></div>
-        <div class="hd head" style="position:absolute;left:120px;top:110px;font-weight:600;font-size:70px;letter-spacing:-.02em">{E(o['head'])}</div>
+        <div class="hd head" style="position:absolute;left:120px;top:110px;font-weight:700;font-size:70px;letter-spacing:-.02em">{E(o['head'])}</div>
         <div class="hn note" style="position:absolute;left:126px;top:200px;font-size:58px;transform:rotate(-1.5deg)">{E(o.get('note', ''))}</div>
         <svg style="position:absolute;left:0;top:0" width="1920" height="1080">{g}</svg>
         {labs}"""
@@ -404,7 +411,7 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
             boxes += (f'<div class="bk sp k{n - 1}" style="top:{ys[-1] - 36}px">{E(skip[1])}<svg width="100%" height="40" style="position:absolute;left:0;top:22px" '
                       f'viewBox="0 0 150 40" preserveAspectRatio="none"><path class="ink d st" pathLength="1" d="M10 22 Q75 6 140 18" style="stroke:{t["warn"]}"/></svg></div>')
         body = f"""        <div class="paper dots" style="position:absolute;inset:0"></div>
-        <div class="hd head" style="position:absolute;left:120px;top:96px;font-weight:600;font-size:70px;letter-spacing:-.02em">{E(o['head'])}</div>
+        <div class="hd head" style="position:absolute;left:120px;top:96px;font-weight:700;font-size:70px;letter-spacing:-.02em">{E(o['head'])}</div>
         <svg style="position:absolute;left:0;top:0" width="1920" height="1080">
           <g class="g-src" transform="translate(320,580)">{self.ICONS[o.get('source_icon', 'inbox')]}</g>
           <path class="ink d a-in" pathLength="1" d="M520 580 C 600 560, 640 600, 720 580 M700 560 L724 580 L700 602"/>
@@ -415,7 +422,7 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
         <div class="lb l-agent note" style="position:absolute;left:680px;width:400px;text-align:center;top:690px;font-size:54px">{E(o.get('agent', ''))}</div>
         {boxes}"""
         css = (f".bk{{position:absolute;left:1260px;padding:16px 34px;border-radius:18px;background:#fff;border:3px solid {t['ink']};"
-               f"font:600 38px {t['body_font']};box-shadow:0 10px 26px rgba(0,0,0,.08)}}.bk.sp{{border-color:{t['line']};color:{t['soft']};box-shadow:none}}")
+               f"font:700 38px {t['body_font']};box-shadow:0 10px 26px rgba(0,0,0,.08)}}.bk.sp{{border-color:{t['line']};color:{t['soft']};box-shadow:none}}")
         b0 = o.get("beats", {"source": 0.6, "agent": 1.6})
         sc = f"""          tl.fromTo("#root", {{opacity:0}}, {{opacity:1, duration:.35}}, 0);
           tl.fromTo(".hd", {{opacity:0, y:24}}, {{opacity:1, y:0, duration:.5, ease:"power3.out"}}, .1);
@@ -485,7 +492,7 @@ svg .ink2 {{ fill: none; stroke: {t['soft']}; stroke-width: 4; stroke-linecap: r
             for j, w in enumerate(c):
                 sc.append(f'tl.set("#w{i}_{j}",{{className:"w on"}},{w["t"]});tl.set("#w{i}_{j}",{{className:"w"}},{min(w["e"], e)});')
         css = f""".cap{{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);visibility:hidden;opacity:0;white-space:nowrap;
-  padding:14px 26px 16px;border-radius:20px;background:{t['dark']}e0;font:500 40px/1.2 {t['body_font']};color:{t['paper']}}}
+  padding:14px 26px 16px;border-radius:20px;background:{t['dark']}e0;font:400 40px/1.2 {t['body_font']};color:{t['paper']}}}
 .w{{display:inline-block;padding:2px 8px;margin:0 -4px;border-radius:10px}}.w.on{{background:{t['ink']};color:#fff}}"""
         # Plain id selectors here; the scoping regex only touches tl calls with quoted selectors, which these are.
         self.sub("captions", self.dur, "        " + "\n        ".join(divs), "          " + "\n          ".join(sc), css)

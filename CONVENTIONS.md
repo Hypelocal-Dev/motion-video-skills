@@ -2,7 +2,7 @@
 type: coding-standards
 title: Conventions
 description: Coding standards and generation rules for motion-video-skills.
-timestamp: 2026-12-01T19:54:30Z
+timestamp: 2026-12-01T20:06:06Z
 ---
 
 # motion-video-skills: Coding Conventions
@@ -73,6 +73,14 @@ See [PROJECT.md](PROJECT.md) for the stack, the architecture tree and the servic
 - Keep `npx hyperframes lint` at 0 errors. Say why each remaining warning is acceptable.
 - A template renders without edits. It has `index.html`, `meta.json` and a `TEMPLATE.md` whose first line describes it.
 - Audio in a template is generated or rights-free.
+
+## House Style
+
+- On-screen design follows `motion-video/skills/motion-video/references/house-style.md`. A client brand kit wins first, a rebuilt product UI second.
+- The house face is Allo, bundled in `motion-video/fonts/`. A template keeps a byte-identical copy in `assets/fonts/`; `scripts/validate.py` checks it.
+- Use font weights 400 and 700 only in templates and in composition generators. Put a brand-controlled weight in a theme key, such as `bold` in `clips_make.py`.
+- Use no em dashes in on-screen text, script defaults or examples.
+- Keep `style_check.py` passing on both templates. CI runs it.
 
 ## Dependencies and Releases
 

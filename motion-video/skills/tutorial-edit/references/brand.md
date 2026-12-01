@@ -36,7 +36,8 @@ Map the palette onto the theme keys (format: `plan-format.md`):
 - `paper` and `bg`: the brand's white or lightest tint, nudged toward the accent.
 - `dark`: the brand's near-black. `soft`: a mid gray from the palette.
 - `head_font` / `body_font`: the brand's heading and body fonts. Check each is on Google
-  Fonts; if not, pick the nearest family and say so.
+  Fonts; if not, pick the nearest family and say so. Leave both out when the brand names
+  no fonts. The house face, Allo, then applies.
 - `wordmark`: the brand name as the logo writes it. `logo`: the logo file in `brand/`
   for light backgrounds (SVG first), and `logo_on_dark` for the light-colored version
   when the brand has one. A logo PNG needs a transparent background. Open an SVG and

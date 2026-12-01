@@ -85,6 +85,8 @@ them.
 Start from a template: `$MV/new_video.py --list`, then `$MV/new_video.py square-loop <dir>`.
 Read the template's `TEMPLATE.md`. Then:
 
+- Follow `references/house-style.md` for type, color and shapes. A client brand kit or a
+  rebuilt product UI wins over it, as the file explains.
 - Build each scene's end state in HTML and CSS first, then animate into it.
 - Use the **motion-techniques** skill for the patterns: the world canvas with a camera,
   a persistent element that resolves (checklist, inbox), check-offs that fly from the UI
