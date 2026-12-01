@@ -1,6 +1,6 @@
 {
   "name": "motion-video",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Make narrated product and UI motion videos, and edit footage into tutorials, captioned clips and event highlights, with Claude Code and HyperFrames. Includes local voiceover, sound beds, a review editor for timed notes, QA checks and two templates.",
   "author": {
     "name": "Trent Walker"
