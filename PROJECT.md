@@ -2,7 +2,7 @@
 type: project-state
 title: motion-video-skills
 description: A Claude Code plugin that makes and edits videos with HyperFrames.
-timestamp: 2026-12-01T19:54:30Z
+timestamp: 2026-12-01T20:06:06Z
 ---
 
 # motion-video-skills
@@ -42,9 +42,11 @@ Users are the Hypelocal team and anyone who installs the public marketplace. The
 motion-video/                     the plugin (the only folder that ships to users)
   .claude-plugin/plugin.json      plugin manifest; release-please sets its version
   hooks/hooks.json                SessionStart hook: runs first_run.sh to offer setup
+  fonts/                          Allo, the house face (AlloVariableFriendly.woff2) and its OFL license
   commands/                       /new-video, /video-doctor, /edit-video, /tutorial, /clips, /references
   skills/                         11 skills, each SKILL.md plus optional references/
     motion-video/                 the brief-to-MP4 workflow; routes to the other skills
+                                  (references: house-style, shared with tutorial-edit and clips)
     voiceover/ sound-bed/         narration, music beds and loudness
     video-qa/                     lint, contact sheets, loop and loudness checks, handover checklist
     video-editor/                 the local notes editor loop
@@ -60,13 +62,13 @@ motion-video/                     the plugin (the only folder that ships to user
     new_video.py                  new project from a template
     tts.sh vo_finish.sh vo_gaps.py captions.py
     envelope.py build_bed.py synth_bed.py loudness.py
-    contact_sheet.py loop_check.py
+    contact_sheet.py loop_check.py style_check.py
     edit_video.py edit_video.html the review editor (server plus page)
     archive_media.py references.py
     tutorial_*.py tutorial_build.sh   tutorial-edit pipeline
     clips_*.py                    clips pipeline (find, make, speakers, track, transients)
   templates/
-    square-loop/                  1200x1200 looping hero with a persistent checklist
+    square-loop/                  1200x1200 looping hero with a persistent checklist (each template keeps a copy of Allo)
     wide-explainer/               1920x1080 explainer with word-by-word captions
 scripts/validate.py               repo validation: manifests, front matter, templates, no home paths
 .github/workflows/                ci.yml, release.yml (release-please), pr-title.yml
@@ -83,7 +85,7 @@ docs/demo.gif                     README demo
 | npm | The HyperFrames CLI, fetched by `npx` |
 | PyPI | `kokoro-onnx` and `soundfile` for the voice environment |
 | jsDelivr | GSAP, loaded by generated compositions |
-| Google Fonts | Template fonts (Plus Jakarta Sans) and the Caveat hand font for tutorial notes |
+| Google Fonts | Brand fonts a theme names, and the Caveat hand font for tutorial notes |
 | Internet Archive | Archival b-roll and 78rpm music for `archive-media` |
 
 ## Run & Verify
@@ -95,7 +97,7 @@ How to run the plugin's tools and check that a change works.
 | Setup | Node 22+, ffmpeg, Git LFS, Python 3.9+. Run `motion-video/scripts/setup.sh`, then `motion-video/scripts/doctor.sh`. |
 | Start | No server. Each script runs on its own. In Claude Code, install the plugin from this checkout and start a new session. |
 | Open | `motion-video/scripts/new_video.py --list` lists the templates. `edit_video.py open <project>` opens the editor at `http://127.0.0.1:4400` or the next free port. |
-| Tests | `python3 scripts/validate.py`, `ruff check .`, `shellcheck -x motion-video/scripts/*.sh`, `npx --yes markdownlint-cli2@0.17.2 "**/*.md"`. Unit tests arrive in Phase 5. |
+| Tests | `python3 scripts/validate.py`, `ruff check .`, `shellcheck -x motion-video/scripts/*.sh`, `npx --yes markdownlint-cli2@0.17.2 "**/*.md"`, `style_check.py` on each template. Unit tests arrive in Phase 5. |
 | Live checks | Read contact sheets (PNG) for renders. Use the built-in browser pane or Playwright for the editor page. |
 
 **Smoke paths** (walk the matching one after a change a person can see):
@@ -126,6 +128,10 @@ Summary only. The full standards live in [CONVENTIONS.md](CONVENTIONS.md).
 | Framework files are committed at the repo root | They hold no secrets and help every contributor. Only `motion-video/` ships to users. |
 | Release pull requests open through an org setting | Trent allows GitHub Actions to create pull requests in Hypelocal-Dev. No token or app to maintain. |
 | Unit tests use stdlib `unittest` | No new dependency, and one CI step. |
+| Allo is the house face, bundled with the plugin | Screen-tuned, open license, tabular figures and optical sizing. Renders need no network for it. |
+| A client brand kit wins first, a rebuilt product UI second, the house style last | Client work stays on brand, and copied UI stays faithful. |
+| The style check fails only on banned fonts, weights and em dashes | Those are clear-cut. Sizes, colors, borders and pills depend on context, so it reports them. |
+| Clips read their heading weight from the theme key `bold` (default 700) | Brand kits that want heavier type set 900 without code changes. |
 
 ## Known Limitations / Tech Debt
 
@@ -133,24 +139,25 @@ Summary only. The full standards live in [CONVENTIONS.md](CONVENTIONS.md).
 - The scripts have no unit tests.
 - Older `CHANGELOG.md` entries link to `tjdotwal/motion-video-skills`. release-please owns that file, and GitHub redirects the links.
 - 9 scripts call ffmpeg without `-nostdin`. The rule applies to new calls only.
-- Templates load Plus Jakarta Sans from Google Fonts at render time. A render needs the network, and the templates use 4 weights.
+- Tutorial cards use 11 type sizes against the house limit of 4.
+- Some house graphics still use pill shapes: the clips tag, the tutorial caption chips and the square-loop checklist.
+- Allo 1.1.1 came out on 2026-11-27. When a newer release fixes something, re-download it, check it against its SHA256SUMS, and copy it to `fonts/` and both templates.
 - The editor page breaks the planned house style: Inter in its font stack, 9 monospace uses, 57 border declarations, 3 weights and 19 colors.
 - A draft render takes about as long as the video, so long edits are slow.
 - `edit_video.py` uses `fcntl`, so the editor runs on macOS and Linux only.
 
 ## Current Status
 
-**Phase: 2, House Style** (next). Phase 1 is complete.
+**Phase: 3, Editor Restyle** (next). Phases 1 and 2 are complete.
 
 See [CORE-INSTRUCTIONS.md](CORE-INSTRUCTIONS.md) section 4 for the full roadmap.
 
 ### Next Steps
 
-1. Phase 2: write the house-style rules file, with the scope order.
-2. Phase 2: bundle Allo and make it the default face in the templates, tutorials and clips.
-3. Phase 2: add the style check and run it from `video-qa`.
-4. Phase 2: render both templates, one tutorial and one event clip in Allo, and read the contact sheets.
-5. Phase 2: run the code review.
+1. Phase 3: restyle `edit_video.html` under the house style.
+2. Phase 3: walk the editor smoke path at desktop and tablet widths.
+3. Phase 3: run the code review.
+4. Phase 4: Trent allows GitHub Actions to create pull requests in Hypelocal-Dev.
 
 ## References
 

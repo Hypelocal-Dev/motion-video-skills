@@ -11,9 +11,12 @@ Scripts are in `<base dir>/../../scripts` (call it `$MV`).
 
 1. **Lint:** `npx hyperframes lint`. Fix every error. Read every warning. Some warnings
    are known and fine (duplicate image sources, file length). Say which ones you left.
-2. **Draft render:** `npx hyperframes render -q draft -f 30 -o renders/draft.mp4`.
+2. **Style check:** `$MV/style_check.py .` checks the composition against the house style
+   (`<base dir>/../motion-video/references/house-style.md`). Fix every FAIL. Add
+   `--brand` when a client brand kit sets the fonts. Read the info lines against the rules.
+3. **Draft render:** `npx hyperframes render -q draft -f 30 -o renders/draft.mp4`.
    It takes about a second of render time per second of video.
-3. **Contact sheet** at the moments that matter, not just even spacing:
+4. **Contact sheet** at the moments that matter, not just even spacing:
 
    ```bash
    $MV/contact_sheet.py renders/draft.mp4 --times 0.05,4.9,7.6,11.6,16.6,19.8 --cols 3
@@ -21,7 +24,7 @@ Scripts are in `<base dir>/../../scripts` (call it `$MV`).
 
    Pick the frame just after each entrance, each check-off and each transition, plus the
    first and last frames. Then read the sheet.
-4. Fix and repeat. Re-render only what you need to check, and re-check the frames that
+5. Fix and repeat. Re-render only what you need to check, and re-check the frames that
    changed.
 
 ## What to look for on every sheet

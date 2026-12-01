@@ -87,7 +87,6 @@ index). Times inside lists are local to the overlay.
   "ink": "#2F6BFF", "deep": "#123A9C", "paper": "#F7F8FC", "line": "#DCE6FF",
   "dark": "#16161F", "soft": "#8E8FA6", "warn": "#E5484D", "bg": "#E8EEFF",
   "chip_label": "#9DB4FF",
-  "head_font": "Poppins", "body_font": "Inter",
   "wordmark": "acme", "logo": "brand/logo-black.svg", "logo_on_dark": "brand/logo-white.svg"
 }
 ```
@@ -95,10 +94,11 @@ index). Times inside lists are local to the overlay.
 - `ink` is the one accent: highlights, active caption word, numbers' companions.
   `deep` is a darker shade for big numbers. `paper` is the card color, `line` its rule
   and dot grid, `dark` the text and dark cards, `soft` muted text.
-- Fonts: any Google Fonts family works (HyperFrames embeds it at render). For a brand
-  font that isn't on Google Fonts, put the `.woff2` in `edit/assets/fonts/` and map it:
-  `"font_files": {"Acme Sans": "assets/fonts/acme-sans.woff2"}`, then use
-  `"head_font": "Acme Sans"`.
+- Fonts: leave `head_font` and `body_font` out to use Allo, the house face, which ships
+  with the plugin. A brand can set them: any Google Fonts family works (HyperFrames
+  embeds it at render). For a brand font that isn't on Google Fonts, put the `.woff2` in
+  `edit/assets/fonts/` and map it: `"font_files": {"Acme Sans": "assets/fonts/acme-sans.woff2"}`,
+  then use `"head_font": "Acme Sans"`.
 - `logo`: the logo for light backgrounds (the agenda slide). `logo_on_dark`: the version
   for dark backgrounds (the end card); leave it out when one full-color logo works on
   both. Paths are project-relative; the generator copies them into `edit/assets/brand/`.

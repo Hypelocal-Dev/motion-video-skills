@@ -60,6 +60,8 @@ jobs:
       - name: Lint composition
         working-directory: motion-video/templates/${{ matrix.template }}
         run: npx --yes hyperframes lint
+      - name: Style check
+        run: python3 motion-video/scripts/style_check.py motion-video/templates/${{ matrix.template }}
       - name: Draft render
         working-directory: motion-video/templates/${{ matrix.template }}
         run: npx --yes hyperframes render -q draft -f 30 -o renders/draft.mp4

@@ -8,6 +8,7 @@ Checks:
   - every skill has front matter whose name matches its folder and a description
   - every command has front matter with a description
   - every template has index.html, TEMPLATE.md and meta.json
+  - every bundled font has its license next to it, and template copies match the plugin's fonts/
   - no absolute home-directory paths leak into shipped files
 """
 
@@ -89,6 +90,14 @@ def check_plugin(folder: Path, name: str) -> None:
         for required in ("index.html", "TEMPLATE.md", "meta.json"):
             if not (tpl / required).exists():
                 err(f"{tpl.relative_to(ROOT)}: missing {required}")
+        for font in sorted((tpl / "assets" / "fonts").glob("*.woff2")):
+            shared = folder / "fonts" / font.name
+            if shared.exists() and shared.read_bytes() != font.read_bytes():
+                err(f"{font.relative_to(ROOT)}: differs from {shared.relative_to(ROOT)}; copy the shared file again")
+
+    for font in sorted(folder.rglob("*.woff2")):
+        if not any((font.parent / name).exists() for name in ("OFL.txt", "LICENSE", "LICENSE.txt")):
+            err(f"{font.relative_to(ROOT)}: no license file (OFL.txt or LICENSE) next to it")
 
 
 def check_no_home_paths() -> None:

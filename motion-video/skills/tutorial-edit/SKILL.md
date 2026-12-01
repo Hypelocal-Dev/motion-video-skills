@@ -20,6 +20,8 @@ Read these when you reach their step:
   you write the cut list and again before the plan.
 - `references/plan-format.md`: the `cut.json` and `plan.json` formats.
 - `references/brand.md`: turning brand guidelines into `brand/theme.json`.
+- `<base dir>/../motion-video/references/house-style.md`: the default look when the brand
+  doesn't set it, including the house face, Allo.
 
 ## 1. Set up the project and ask for the inputs
 

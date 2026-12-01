@@ -52,7 +52,9 @@ Spec-level extras:
   "music": "music/bed.m4a", "music_volume": 0.6, "source_volume": 0.5   (spec or clip; "music": false
           on a clip turns a spec-level bed off) a licensed or generated bed under the clip
   theme "font_files": {"Family": "brand/fonts/x.woff2"} (or {"Family": {"400": file, "900": file}}
-  for static weights) are bundled so renders use the brand font.
+  for static weights) are bundled so renders use the brand font. With no brand fonts, the
+  house face Allo ships with the plugin and is bundled for you. Theme "bold" (default 700) is
+  the weight for titles, tags, callouts and captions; a brand kit can set 900.
 
 Reframing and caption approach adapted from clipify by Louise de Sadeleer (MIT License).
 """
@@ -71,7 +73,9 @@ import sys
 from _audio import require
 
 SIZES = {"9:16": (1080, 1920), "1:1": (1080, 1080), "16:9": (1920, 1080)}
-THEME = {"ink": "#455CFF", "paper": "#F6F8FF", "dark": "#1F1F2B", "soft": "#9696AE", "head_font": "Poppins", "body_font": "Inter"}
+THEME = {"ink": "#455CFF", "deep": "#1A33AF", "paper": "#F6F8FF", "dark": "#1F1F2B", "soft": "#9696AE", "head_font": "Allo", "body_font": "Allo",
+         "bold": 700}
+ALLO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "AlloVariableFriendly.woff2")
 E = html.escape
 
 
@@ -245,6 +249,12 @@ def build(spec_dir: str, spec: dict, clip: dict, theme: dict, words) -> str:
     for fam, f in t.get("font_files", {}).items():
         for wt, p in (f.items() if isinstance(f, dict) else [("100 900", f)]):
             faces += f"@font-face {{ font-family: '{fam}'; src: url('{asset(p)}') format('woff2'); font-weight: {wt}; }}\n      "
+    if "Allo" in (t["head_font"], t["body_font"]) and "Allo" not in t.get("font_files", {}):  # the house face ships with the plugin
+        dst = os.path.join(proj, "assets", "fonts", os.path.basename(ALLO))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(ALLO):
+            shutil.copy2(ALLO, dst)
+        faces += "@font-face { font-family: 'Allo'; src: url('assets/fonts/AlloVariableFriendly.woff2') format('woff2'); font-weight: 100 900; }\n      "
     ec = spec.get("endcard")
     clip_dur = dur
     if ec:
@@ -343,10 +353,10 @@ def build(spec_dir: str, spec: dict, clip: dict, theme: dict, words) -> str:
         head = ""
         if clip.get("tag"):
             head += (f'<div id="tag" style="display:flex;justify-content:center"><span style="display:inline-block;padding:12px 26px 9px;border-radius:999px;background:{t["ink"]};color:#fff;'
-                     f'font:800 {fs_tag}px/1 {t["head_font"]}, sans-serif;letter-spacing:.06em">{E(clip["tag"])}</span></div>')
+                     f'font:{t["bold"]} {fs_tag}px/1 {t["head_font"]}, sans-serif;letter-spacing:.06em">{E(clip["tag"])}</span></div>')
             js.append('tl.fromTo("#tag", {opacity:0, y:-16}, {opacity:1, y:0, duration:.4, ease:"back.out(1.8)"}, .05);')
         if clip.get("title"):
-            head += (f'<div id="ttl" style="margin-top:{round(fs_title * .22)}px;margin-bottom:-{round(fs_title * .18)}px;color:#fff;font:900 {fs_title}px/.92 {t["head_font"]}, sans-serif;'
+            head += (f'<div id="ttl" style="margin-top:{round(fs_title * .22)}px;margin-bottom:-{round(fs_title * .18)}px;color:#fff;font:{t["bold"]} {fs_title}px/.92 {t["head_font"]}, sans-serif;'
                      f'text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 6px 30px #0009">{E(clip["title"])}</div>')
             js.append('tl.fromTo("#ttl", {opacity:0, y:24}, {opacity:1, y:0, duration:.5, ease:"power3.out"}, .15);')
         if head:
@@ -373,7 +383,7 @@ def build(spec_dir: str, spec: dict, clip: dict, theme: dict, words) -> str:
             chip = f'<span style="display:inline-block;margin-left:16px;padding:10px 18px 6px;border-radius:16px;background:#fff;color:{t["ink"]}">{E(pts)}</span>' if pts else ""
             cos += (f'<div id="co{i}" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0">'
                     f'<span style="display:inline-flex;align-items:center;padding:16px {20 if pts else 34}px 16px 34px;border-radius:26px;background:{t["ink"]};color:#fff;'
-                    f'font:900 {fs_co}px/1 {t["head_font"]}, sans-serif;letter-spacing:.02em;box-shadow:0 18px 50px #0007">{E(label)}{chip}</span></div>')
+                    f'font:{t["bold"]} {fs_co}px/1 {t["head_font"]}, sans-serif;letter-spacing:.02em;box-shadow:0 18px 50px #0007">{E(label)}{chip}</span></div>')
             js.append(f'tl.fromTo("#co{i}", {{opacity:0, scale:.55}}, {{opacity:1, scale:1, duration:.38, ease:"back.out(2.2)"}}, {ct:.3f});')
             js.append(f'tl.to("#co{i}", {{opacity:0, y:-20, duration:{min(.35, max(.05, off - ct - .4)):.2f}, ease:"power2.in"}}, {off - min(.35, max(.05, off - ct - .4)):.3f});')
             js.append(f'tl.set("#flash", {{opacity:.32}}, {ct:.3f}); tl.to("#flash", {{opacity:0, duration:.3, ease:"power2.out"}}, {ct + 0.01:.3f});')
@@ -400,7 +410,7 @@ def build(spec_dir: str, spec: dict, clip: dict, theme: dict, words) -> str:
         chip = f'<span style="display:inline-block;margin-left:16px;padding:10px 18px 6px;border-radius:16px;background:#fff;color:{t["ink"]}">{E(pts)}</span>' if pts else ""
         body += (f'<div id="co{i}" style="position:absolute;left:0;right:0;top:{int(H * 0.62)}px;text-align:center;opacity:0">'
                  f'<span style="display:inline-flex;align-items:center;padding:16px 20px 16px 34px;border-radius:26px;background:{t["ink"]};color:#fff;'
-                 f'font:900 {70 if tall else 58}px/1 {t["head_font"]}, sans-serif;letter-spacing:.02em;box-shadow:0 18px 50px #0007">{E(label)}{chip}</span></div>')
+                 f'font:{t["bold"]} {70 if tall else 58}px/1 {t["head_font"]}, sans-serif;letter-spacing:.02em;box-shadow:0 18px 50px #0007">{E(label)}{chip}</span></div>')
         js.append(f'tl.fromTo("#co{i}", {{opacity:0, scale:.55}}, {{opacity:1, scale:1, duration:.38, ease:"back.out(2.2)"}}, {ct:.3f});')
         js.append(f'tl.to("#co{i}", {{opacity:0, y:-20, duration:.35, ease:"power2.in"}}, {ct + 2.2:.3f});')
 
@@ -413,7 +423,7 @@ def build(spec_dir: str, spec: dict, clip: dict, theme: dict, words) -> str:
 
     if ec:
         lg = f'<img src="{asset(ec["logo"])}" style="width:520px">' if ec.get("logo") else ""
-        line = f'<div style="margin-top:46px;font:900 64px/1.05 {t["head_font"]}, sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.02em">{E(ec.get("line", ""))}</div>' if ec.get("line") else ""
+        line = f'<div style="margin-top:46px;font:{t["bold"]} 64px/1.05 {t["head_font"]}, sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.02em">{E(ec.get("line", ""))}</div>' if ec.get("line") else ""
         body += (f'<div id="end" style="position:absolute;inset:0;background:{t["deep"]};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0">{lg}{line}</div>')
         js.append(f'tl.to("#end", {{opacity:1, duration:.45, ease:"power2.out"}}, {clip_dur:.3f});')
         js.append(f'tl.fromTo("#end img, #end div", {{y:30}}, {{y:0, duration:.6, ease:"power3.out", stagger:.08}}, {clip_dur:.3f});')
@@ -422,7 +432,7 @@ def build(spec_dir: str, spec: dict, clip: dict, theme: dict, words) -> str:
         tt = clip.get("_title_top", 110)
         body += (f'<div id="ttl" style="position:absolute;left:70px;right:70px;top:{tt}px;text-align:center">'
                  f'<span style="display:inline;padding:10px 22px;line-height:1.45;border-radius:14px;background:{t["paper"]};color:{t["dark"]};'
-                 f'font:600 {58 if H > W else 50}px {t["head_font"]};box-decoration-break:clone;-webkit-box-decoration-break:clone">{E(clip["title"])}</span></div>')
+                 f'font:{t["bold"]} {58 if H > W else 50}px {t["head_font"]};box-decoration-break:clone;-webkit-box-decoration-break:clone">{E(clip["title"])}</span></div>')
         js.append('tl.fromTo("#ttl", {opacity:0, y:-20}, {opacity:1, y:0, duration:.45, ease:"back.out(1.6)"}, .1);')
 
     if words is not None and clip.get("captions", True):
@@ -457,7 +467,7 @@ def build(spec_dir: str, spec: dict, clip: dict, theme: dict, words) -> str:
       html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: {t['dark']}; }}
       #root {{ position: relative; width: {W}px; height: {H}px; overflow: hidden; }}
       .cap {{ position: absolute; left: 50%; top: {cap_top}px; transform: translateX(-50%); visibility: hidden; opacity: 0; white-space: nowrap;
-        font: 800 {72 if H > W else 58}px/1.15 {t['body_font']}, sans-serif; color: #fff;
+        font: {t['bold']} {72 if H > W else 58}px/1.15 {t['body_font']}, sans-serif; color: #fff;
         {"" if layout == "stack" else f"padding: 12px 22px 16px; border-radius: 24px; background: {t['dark']}e6;"} }}
       .w {{ display: inline-block; padding: 0 10px; border-radius: 14px; }}
       .w.on {{ background: {t['ink']}; text-shadow: none; }}

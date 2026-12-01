@@ -147,7 +147,7 @@ in the folder, or `/references grain` to search it.
 | `motion-video` | The end-to-end workflow, from brief to delivered MP4 |
 | `voiceover` | Generating, fixing and timing narration |
 | `sound-bed` | Music and effects that hit on the cuts, plus loudness |
-| `video-qa` | Lint, contact sheets, loop and loudness checks, and the handover checklist |
+| `video-qa` | Lint, the house-style check, contact sheets, loop and loudness checks, and the handover checklist |
 | `video-editor` | Leaving timed notes on a render in a local editor, and working through them |
 | `motion-techniques` | Patterns that make product videos feel continuous: one camera, a persistent element, a clean loop |
 | `archive-media` | Archival b-roll from Prelinger and period music from the 78rpm collection, with rights checked |
@@ -175,6 +175,7 @@ in the folder, or `/references grain` to search it.
 | `envelope.py`, `build_bed.py` | Map a track's hits and rebuild it to your cuts |
 | `synth_bed.py` | Generate a rights-free placeholder bed |
 | `contact_sheet.py`, `loop_check.py`, `loudness.py` | QA a render |
+| `style_check.py` | Check a composition against the house style: banned fonts, weights, em dashes |
 | `edit_video.py` | Run the editor, wait for notes, print them and reply |
 | `archive_media.py` | Search the Internet Archive, cut a clip into the project and credit it |
 | `references.py` | Index, search and make close-up contact sheets of your reference videos |
