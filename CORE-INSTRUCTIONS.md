@@ -2,7 +2,7 @@
 type: session-protocol
 title: Core Instructions
 description: Session protocol, workflow rules and phased roadmap for motion-video-skills.
-timestamp: 2026-12-01T20:06:06Z
+timestamp: 2026-12-02T13:41:52Z
 ---
 
 # Core Instructions: motion-video-skills Development
@@ -129,20 +129,30 @@ Build in this order. Finish most of a phase before you start the next. If a late
 - [x] Add the house-style rules to [CONVENTIONS.md](CONVENTIONS.md) and [CODE-REVIEW.md](CODE-REVIEW.md)
 - [x] Code review via [CODE-REVIEW.md](CODE-REVIEW.md)
 
-### Phase 3: Editor Restyle
+### Phase 3: Asset Sources
+
+- [x] Add public-domain image search to `archive_media.py`: 7 approved libraries through Openverse, CC0 and Public Domain Mark only
+- [x] Add NASA images and video to `archive_media.py`, with a credit check for non-NASA parties
+- [x] Make `get` refuse any file outside the approved libraries or licenses, and write a credit line for each file
+- [x] Teach the skills the asset scan for b-roll and assets: the project's own files, Envato through its search connector, then the public-domain libraries
+- [x] Add the approved sources to [CONVENTIONS.md](CONVENTIONS.md), [CODE-REVIEW.md](CODE-REVIEW.md) and `SECURITY.md`
+- [x] Search and fetch one file from each source into a scratch project, and confirm that a file outside the rules is refused
+- [x] Code review via [CODE-REVIEW.md](CODE-REVIEW.md)
+
+### Phase 4: Editor Restyle
 
 - [ ] Restyle `edit_video.html` under the house style: Allo, 2 weights, 4 sizes or fewer, tabular figures in place of monospace, fewer borders, no pills
 - [ ] Walk the editor smoke path at desktop and tablet widths
 - [ ] Code review via [CODE-REVIEW.md](CODE-REVIEW.md)
 
-### Phase 4: Release Automation
+### Phase 5: Release Automation
 
 - [ ] Trent (as org admin) allows GitHub Actions to create and approve pull requests in Hypelocal-Dev
 - [ ] Confirm that the next `feat:` merge opens a release pull request on its own, and that CI runs on it
 - [ ] Update the release section of `CONTRIBUTING.md` to match
 - [ ] Code review via [CODE-REVIEW.md](CODE-REVIEW.md)
 
-### Phase 5: Testing and Hardening
+### Phase 6: Testing and Hardening
 
 - [ ] Add `tests/` with `unittest` tests for pure helpers: caption paging, tutorial time maps and the style-check rules
 - [ ] Add a CI step that runs `python3 -m unittest discover -s tests`

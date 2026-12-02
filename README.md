@@ -41,6 +41,10 @@ attached to every [release](https://github.com/Hypelocal-Dev/motion-video-skills
 - **Clips from any long video.** Claude finds the moments worth posting, checks every
   frame, reframes for 9:16 (stacked, focus-follow, center, speaker pan or split), adds
   big word-by-word captions and a title, and renders each clip in your brand colors.
+- **B-roll and images with clear rights.** Ask for b-roll, a photo or music, and Claude
+  checks your files first, then searches Envato and the approved public-domain libraries.
+  Public-domain finds are cut into the project with a credit line. For Envato, Claude
+  lists links, you license and download the files, and Claude places them.
 - **A reference folder.** Save videos you like into one folder. Then say "use
   spinny-logo for the logo reveal" and Claude studies that clip and builds the element.
 
@@ -78,6 +82,15 @@ run the walkthrough any time, say "set me up for motion video" or run `/video-do
 ```sh
 npx skills add petergyang/no-ai-slop --skill no-ai-slop --global --yes
 ```
+
+**4. Optional: connect Envato** if you have an Envato subscription. Claude can then
+search Envato's stock video, photos, music and sound effects:
+
+```sh
+claude mcp add --transport http envato https://mcp.envato.com/mcp --scope user
+```
+
+The connector only searches. You license and download each file on Envato's site.
 
 **Updating:** run `/plugin` and turn on auto-update for both marketplaces, or run
 `claude plugin marketplace update` now and then.
@@ -150,7 +163,7 @@ in the folder, or `/references grain` to search it.
 | `video-qa` | Lint, the house-style check, contact sheets, loop and loudness checks, and the handover checklist |
 | `video-editor` | Leaving timed notes on a render in a local editor, and working through them |
 | `motion-techniques` | Patterns that make product videos feel continuous: one camera, a persistent element, a clean loop |
-| `archive-media` | Archival b-roll from Prelinger and period music from the 78rpm collection, with rights checked |
+| `archive-media` | Finding b-roll, images and music with clear rights: Envato, public-domain images, NASA, Prelinger films and 78rpm records |
 | `reference-library` | Studying videos from your reference folder and rebuilding the parts you name |
 | `tutorial-edit` | Turning a long narrated screen recording into a branded tutorial |
 | `clips` | Finding the best moments in a long video and cutting captioned vertical clips |
@@ -177,7 +190,7 @@ in the folder, or `/references grain` to search it.
 | `contact_sheet.py`, `loop_check.py`, `loudness.py` | QA a render |
 | `style_check.py` | Check a composition against the house style: banned fonts, weights, em dashes |
 | `edit_video.py` | Run the editor, wait for notes, print them and reply |
-| `archive_media.py` | Search the Internet Archive, cut a clip into the project and credit it |
+| `archive_media.py` | Search the approved public-domain sources, cut a clip or save an image into the project, and credit it |
 | `references.py` | Index, search and make close-up contact sheets of your reference videos |
 | `tutorial_new.py` | Set up a tutorial project; save and reuse brand kits |
 | `tutorial_cut.py` | Find pauses, cut the recording into a spine, sweep for private screens, map times |
