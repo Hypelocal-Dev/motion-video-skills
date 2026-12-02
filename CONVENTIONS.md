@@ -2,7 +2,7 @@
 type: coding-standards
 title: Conventions
 description: Coding standards and generation rules for motion-video-skills.
-timestamp: 2026-12-01T20:06:06Z
+timestamp: 2026-12-02T13:39:29Z
 ---
 
 # motion-video-skills: Coding Conventions
@@ -73,6 +73,7 @@ See [PROJECT.md](PROJECT.md) for the stack, the architecture tree and the servic
 - Keep `npx hyperframes lint` at 0 errors. Say why each remaining warning is acceptable.
 - A template renders without edits. It has `index.html`, `meta.json` and a `TEMPLATE.md` whose first line describes it.
 - Audio in a template is generated or rights-free.
+- Third-party media comes only from the project's own files, Envato items licensed to that project, or the approved public-domain sources in the `archive-media` skill. Each file has a credit line in the project's `NOTES.md`.
 
 ## House Style
 
@@ -99,7 +100,8 @@ See [PROJECT.md](PROJECT.md) for the stack, the architecture tree and the servic
 
 - Never log or commit an API key, a token or a credential.
 - A local server binds to `127.0.0.1` only. It rejects writes without the page's own header, and it serves no file outside the project folder.
-- Download only from a source the scripts already use: npm, PyPI, jsDelivr, Google Fonts, GitHub releases and the Internet Archive. Record the source and license of each new download.
+- Download only from a source the scripts already use: npm, PyPI, jsDelivr, Google Fonts, GitHub releases, the Internet Archive, the NASA Image and Video Library, and the files that Openverse results link to for the approved libraries after the license check. Record the source and license of each new download.
+- Never download from Envato or another paid stock site in a script. A person licenses and downloads those files.
 - Validate every path that comes from a person or a page before you read or write it.
 
 ## Git

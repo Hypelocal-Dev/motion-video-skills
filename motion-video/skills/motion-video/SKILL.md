@@ -61,8 +61,10 @@ that says its angle (`-search`, `-switchers`, `-short`).
 - Crop people photos tight, and make sure no banned text from the source image survives
   the crop.
 - Keep the source files in `assets/incoming/` and copy what you use into `assets/`.
-- If the brief calls for archival b-roll or period music, use the **archive-media** skill
-  to find it in the Prelinger and 78rpm collections before generating anything.
+- If the brief calls for b-roll, photos, stock footage, music or another asset the
+  project doesn't have, use the **archive-media** skill before you generate anything.
+  It checks the project's own files first, then searches Envato or the approved
+  public-domain sources, whichever fits the shot.
 
 ## 4. Voiceover
 

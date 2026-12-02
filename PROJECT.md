@@ -2,7 +2,7 @@
 type: project-state
 title: motion-video-skills
 description: A Claude Code plugin that makes and edits videos with HyperFrames.
-timestamp: 2026-12-01T20:06:06Z
+timestamp: 2026-12-02T13:41:44Z
 ---
 
 # motion-video-skills
@@ -16,7 +16,7 @@ The plugin gives Claude a production workflow and the scripts to run it:
 - **Make from a brief:** script, local voiceover (Kokoro), a sound bed cut to the scenes, an animated HTML composition, QA and a 60fps MP4. It ships two templates that render without edits.
 - **Edit footage:** turn a long narrated screen recording into a branded tutorial (`tutorial-edit`). Cut captioned vertical, square or wide clips from any long video, including event and sports highlights that follow the action (`clips`).
 - **Review:** a local editor page (`edit_video.py`) where a person pins notes to frames. Claude picks up the notes, renders again and replies on each one.
-- **Supporting skills:** archival b-roll and period music from the Internet Archive, a reference folder of saved videos, motion techniques, a guided setup and QA checks.
+- **Supporting skills:** rights-safe b-roll, images and music (Envato through its search connector, and approved public-domain sources), a reference folder of saved videos, motion techniques, a guided setup and QA checks.
 
 Users are the Hypelocal team and anyone who installs the public marketplace. The repo is public at [Hypelocal-Dev/motion-video-skills](https://github.com/Hypelocal-Dev/motion-video-skills). Trent Walker owns it.
 
@@ -53,7 +53,7 @@ motion-video/                     the plugin (the only folder that ships to user
     motion-techniques/            motion patterns (references: prompt-motion, motionvideo-xyz)
     tutorial-edit/                long screen recording to branded tutorial (references: brand, craft, plan-format)
     clips/                        best moments to captioned clips (references: finding-moments)
-    archive-media/                Internet Archive b-roll and period music
+    archive-media/                asset scan: Envato handoff, public-domain images, NASA, Prelinger, 78s
     reference-library/            the person's folder of reference videos
     setup/                        guided first-run setup
   scripts/                        about 30 stdlib Python and Bash tools
@@ -87,6 +87,9 @@ docs/demo.gif                     README demo
 | jsDelivr | GSAP, loaded by generated compositions |
 | Google Fonts | Brand fonts a theme names, and the Caveat hand font for tutorial notes |
 | Internet Archive | Archival b-roll and 78rpm music for `archive-media` |
+| Openverse | Search for public-domain and CC0 images from 7 approved libraries (no key; 100 searches a minute, 1,000 a day) |
+| NASA Image and Video Library | Full-size NASA images and video (no key) |
+| Envato (optional MCP connector) | Searches the Envato catalog and returns links. A person licenses and downloads each file. |
 
 ## Run & Verify
 
@@ -97,7 +100,7 @@ How to run the plugin's tools and check that a change works.
 | Setup | Node 22+, ffmpeg, Git LFS, Python 3.9+. Run `motion-video/scripts/setup.sh`, then `motion-video/scripts/doctor.sh`. |
 | Start | No server. Each script runs on its own. In Claude Code, install the plugin from this checkout and start a new session. |
 | Open | `motion-video/scripts/new_video.py --list` lists the templates. `edit_video.py open <project>` opens the editor at `http://127.0.0.1:4400` or the next free port. |
-| Tests | `python3 scripts/validate.py`, `ruff check .`, `shellcheck -x motion-video/scripts/*.sh`, `npx --yes markdownlint-cli2@0.17.2 "**/*.md"`, `style_check.py` on each template. Unit tests arrive in Phase 5. |
+| Tests | `python3 scripts/validate.py`, `ruff check .`, `shellcheck -x motion-video/scripts/*.sh`, `npx --yes markdownlint-cli2@0.17.2 "**/*.md"`, `style_check.py` on each template. Unit tests arrive in Phase 6. |
 | Live checks | Read contact sheets (PNG) for renders. Use the built-in browser pane or Playwright for the editor page. |
 
 **Smoke paths** (walk the matching one after a change a person can see):
@@ -105,6 +108,7 @@ How to run the plugin's tools and check that a change works.
 1. **Render:** `new_video.py square-loop <scratch>/demo`, then `npx hyperframes lint` and `npx hyperframes render -q draft -f 30 -o renders/draft.mp4` in that folder. Run `contact_sheet.py renders/draft.mp4` and read the sheet.
 2. **Editor:** `edit_video.py open <scratch>/demo`. Leave a note with a box and an image. Click Send to Claude. Confirm that `edit_video.py wait <scratch>/demo` prints the note, and that `edit_video.py reply` shows on the page.
 3. **Clips:** generate a short video with speech and transcribe it with `npx hyperframes transcribe`. Run `clips_find.py lines` on the word timings, write a `clips.json` with one clip, then run `clips_find.py frames clips.json` and `clips_make.py clips.json --render`. Read the contact sheet.
+4. **Assets:** in `<scratch>/demo`, run `archive_media.py search images lighthouse` and `archive_media.py search nasa "apollo launch" --type video`. `get` one `ov:` id and one `nasa:` id with `--start` and `--end`. Confirm the files in `assets/archive/` and their credit lines in `NOTES.md`. Confirm that `get` refuses an Openverse id from Flickr or with a CC BY license.
 
 ## Conventions
 
@@ -132,11 +136,20 @@ Summary only. The full standards live in [CONVENTIONS.md](CONVENTIONS.md).
 | A client brand kit wins first, a rebuilt product UI second, the house style last | Client work stays on brand, and copied UI stays faithful. |
 | The style check fails only on banned fonts, weights and em dashes | Those are clear-cut. Sizes, colors, borders and pills depend on context, so it reports them. |
 | Clips read their heading weight from the theme key `bold` (default 700) | Brand kits that want heavier type set 900 without code changes. |
+| Third-party media comes only from the project's files, Envato licenses for that project, or 10 approved public-domain libraries | Trent's rule. Every file has a clear license and a credit line, and nothing comes from a general web search. |
+| Openverse reaches 7 of the 10 libraries through one API | One license field and one filter, instead of 7 connectors to maintain. Results are limited to the approved sources, because Openverse also indexes Flickr. |
+| NASA has its own back end | Openverse holds only NASA's Flickr copies at 1,024 px. The NASA API adds full-size files and video. |
+| Envato is search only, through Envato's own MCP server | Envato has no download API, and its terms ban scripts and bots. A person licenses each file to the project. |
+| `archive-media` keeps its name | Five skills and the README route to it by name. Its description carries the new trigger words. |
 
 ## Known Limitations / Tech Debt
 
-- release-please can't open release pull requests in Hypelocal-Dev. Since v0.7.0, every release pull request was opened by hand. Phase 4 fixes it.
+- release-please can't open release pull requests in Hypelocal-Dev. Since v0.7.0, every release pull request was opened by hand. Phase 5 fixes it.
 - The scripts have no unit tests.
+- The Library of Congress API answers scripts with a bot check, and the National Gallery of Art has no search API. Neither is searchable here. Many of their public-domain images are on Wikimedia Commons.
+- Openverse holds only part of the NYPL (about 1,300 images) and the Rijksmuseum (about 30,000 images) collections.
+- Envato's MCP server is a proof of concept, and Envato can change it.
+- The NASA credit check is strict. It sends any credit beyond NASA and its centers (such as STScI or a university) to a manual check.
 - Older `CHANGELOG.md` entries link to `tjdotwal/motion-video-skills`. release-please owns that file, and GitHub redirects the links.
 - 9 scripts call ffmpeg without `-nostdin`. The rule applies to new calls only.
 - Tutorial cards use 11 type sizes against the house limit of 4.
@@ -148,16 +161,15 @@ Summary only. The full standards live in [CONVENTIONS.md](CONVENTIONS.md).
 
 ## Current Status
 
-**Phase: 3, Editor Restyle** (next). Phases 1 and 2 are complete.
+**Phase: 3, Asset Sources** (in review). Phases 1 and 2 are complete.
 
 See [CORE-INSTRUCTIONS.md](CORE-INSTRUCTIONS.md) section 4 for the full roadmap.
 
 ### Next Steps
 
-1. Phase 3: restyle `edit_video.html` under the house style.
-2. Phase 3: walk the editor smoke path at desktop and tablet widths.
-3. Phase 3: run the code review.
-4. Phase 4: Trent allows GitHub Actions to create pull requests in Hypelocal-Dev.
+1. Phase 3: Trent merges the asset sources pull request.
+2. Phase 4: restyle `edit_video.html` under the house style, walk the editor smoke path, and run the code review.
+3. Phase 5: Trent allows GitHub Actions to create pull requests in Hypelocal-Dev.
 
 ## References
 

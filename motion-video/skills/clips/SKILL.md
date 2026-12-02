@@ -101,7 +101,8 @@ picking moments.
   - A clip can take its own `source` when one project pulls from several files.
   - **Music under a clip** (`music`, `music_volume`, `source_volume`, on the spec or a
     clip): use it when the source has no usable sound, such as a stream audio dropout.
-    Rights-cleared sources: a public-domain 78 from the **archive-media** skill (cut,
+    Rights-cleared sources: Envato music licensed to this project (see the
+    **archive-media** skill), a public-domain 78 from the **archive-media** skill (cut,
     then high-pass 60 Hz and low-pass 8 kHz), or an original lo-fi bed from
     `"$MV_VENV/bin/python" $MV/tutorial_bed.py <dir> --seconds N`. Credit the source in
     the project's notes.

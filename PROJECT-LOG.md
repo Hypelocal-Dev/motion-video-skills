@@ -2,12 +2,50 @@
 type: dev-log
 title: Project Log
 description: Chronological development log for motion-video-skills.
-timestamp: 2026-12-01T20:06:06Z
+timestamp: 2026-12-02T13:41:44Z
 ---
 
 # Project Log
 
 Development notes for motion-video-skills. The newest entry is first. Keep 5 entries at most. Older entries move to `PROJECT-LOG-ARCHIVE.md`.
+
+---
+
+## 2026-12-02
+
+### Completed
+
+- Released v0.12.0 (pull request #34, opened by hand). release-please built the release branch but GitHub Actions still can't open pull requests in Hypelocal-Dev.
+- Phase 3: `archive_media.py` searches 2 new sources. `search images` covers 7 approved libraries through Openverse (Wikimedia Commons, Europeana, Smithsonian, The Met, Rijksmuseum, NYPL and NASA), CC0 and Public Domain Mark only. `search nasa` covers NASA's Image and Video Library, full-size images and video.
+- Phase 3: `get` takes `ov:<id>` and `nasa:<id>`. It refuses a file from an unapproved source, a file with another license, and a NASA file whose credit names anyone besides NASA (until `--checked`). It scales images wider than 3,840 px down, converts formats a browser can't show, and writes a credit line to `NOTES.md`.
+- Phase 3: `get` now checks `--name` for a plain file name, and a non-JSON reply from an API stops with a message instead of a traceback. New ffmpeg calls use `-nostdin`.
+- Phase 3: rewrote the `archive-media` skill as the asset scan: the project's own files first, then Envato or a public-domain source, whichever fits the shot. Envato is search only, through Envato's MCP server. A person licenses and downloads each file, and Claude records it under **Licensed sources**. Linked the scan from the `motion-video`, `video-editor`, `sound-bed` and `clips` skills.
+- Phase 3: added Envato's MCP server to Trent's Claude Code user config (`claude mcp add --transport http envato https://mcp.envato.com/mcp --scope user`). It connected, and its tool list showed 14 search tools.
+- Phase 3: added the approved sources to [CONVENTIONS.md](CONVENTIONS.md), [CODE-REVIEW.md](CODE-REVIEW.md), `SECURITY.md`, the README (a feature bullet, an optional Envato setup step, 2 table rows) and [PROJECT.md](PROJECT.md) (services, 5 decisions, 4 limitations, an assets smoke path).
+- Phase 3 verified: live searches on all 4 sources. `get` saved one image each from Wikimedia Commons, Europeana, Smithsonian, The Met, Rijksmuseum and NYPL, plus a NASA image, two 4-second NASA video clips and a 2-second Prelinger clip, into a scratch project. Credit lines were correct. `get` refused a Flickr image, a CC BY 3.0 image, an ESA-credited NASA image and `--name ../escape`. Ruff, `validate.py` and markdownlint passed.
+- Phase 3 code review: PASS WITH NOTES. 0 Critical, 0 Important, 5 Minor, 4 fixed: missing `args` type hints, a traceback on a non-JSON reply, an unchecked `--name` (older code), and "10 libraries" in the README where 8 are searchable. Accepted: `slug` cuts long titles mid-word at 60 characters (older code). The no-ai-slop scan of the new skill text found 1 dash used as a separator, now fixed.
+
+### Next Steps
+
+1. Phase 3: Trent merges the asset sources pull request.
+2. Phase 4: restyle `edit_video.html` under the house style, walk the editor smoke path, and run the code review.
+3. Phase 5: Trent allows GitHub Actions to create pull requests in Hypelocal-Dev.
+
+### Decisions
+
+- Framework change: inserted Phase 3, Asset Sources, into the roadmap. Editor Restyle, Release Automation and Testing and Hardening moved to Phases 4, 5 and 6.
+- Third-party media comes only from the project's files, Envato licenses for that project, or the 10 approved public-domain libraries. Trent set the rule. Added to [CONVENTIONS.md](CONVENTIONS.md) and [CODE-REVIEW.md](CODE-REVIEW.md).
+- Reach 7 libraries through Openverse: one API, one license field. Limit results to the approved sources, because Openverse also returns Flickr photos.
+- Give NASA its own back end: Openverse holds only 1,024 px Flickr copies, and the NASA API adds full-size files and video.
+- Skip the Library of Congress: its API answered every script request with a Cloudflare bot check (HTTP 403). Getting past a bot check isn't allowed.
+- Skip the National Gallery of Art: it has no search API.
+- Keep Envato search only: Envato has no download API, and its terms ban scripts and bots for downloads. Pexels was considered and dropped, because it isn't public domain.
+- The download rule allows the files that Openverse results link to for approved libraries after the license check, because those files sit on many provider servers.
+- Keep the skill name `archive-media`. Five skills and the README route to it by name.
+
+### Blockers
+
+- Phase 5 still needs a Hypelocal-Dev org admin to allow GitHub Actions to create and approve pull requests.
 
 ---
 

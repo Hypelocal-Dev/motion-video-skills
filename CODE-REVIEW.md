@@ -2,7 +2,7 @@
 type: quality-gate
 title: Code Review
 description: Structured post-phase code review prompt for motion-video-skills.
-timestamp: 2026-12-01T20:06:06Z
+timestamp: 2026-12-02T13:39:29Z
 ---
 
 # Code Review: motion-video-skills
@@ -116,7 +116,8 @@ Check against the security rules in [CONVENTIONS.md](CONVENTIONS.md).
 
 - [ ] No API key, token or credential is logged or committed
 - [ ] A local server binds to `127.0.0.1` only, rejects writes without the page header, and serves nothing outside the project folder
-- [ ] Downloads come only from npm, PyPI, jsDelivr, Google Fonts, GitHub releases or the Internet Archive, and each new one records its source and license
+- [ ] Downloads come only from npm, PyPI, jsDelivr, Google Fonts, GitHub releases, the Internet Archive, the NASA Image and Video Library, or files linked from Openverse results for the approved libraries after the license check, and each new one records its source and license
+- [ ] No script downloads from Envato or another paid stock site
 - [ ] Every path from a person or a page is validated before it is read or written
 - [ ] No absolute or home-folder path appears in a shipped file
 
@@ -144,6 +145,7 @@ Skip this section if the phase changed no composition, template or composition g
 - [ ] `npx hyperframes lint` reports 0 errors, and each remaining warning has a stated reason
 - [ ] Each template renders without edits and has `index.html`, `meta.json` and `TEMPLATE.md`
 - [ ] Template audio is generated or rights-free
+- [ ] Third-party media comes only from the project's files, Envato items licensed to the project, or the approved public-domain sources, and each file has a credit line in `NOTES.md`
 - [ ] A draft render was made, and its contact sheet was read
 
 ---
