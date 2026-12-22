@@ -295,7 +295,7 @@
       // ---- Scene 1: the week ahead (0 - 4.1)
       // Lead: the week card uncovers top to bottom with its classes already on it (a mask).
       // The negative insets leave room for the card's shadow; the clip is cleared once it lands.
-      tl.fromTo("#week", { opacity: 0, clipPath: "inset(-80px -80px 100% -80px round 28px)" },
+      tl.fromTo("#week", { opacity: 0, clipPath: "inset(-80px -80px 680px -80px round 28px)" },
         { opacity: 1, clipPath: "inset(-80px -80px -120px -80px round 28px)", duration: 0.8, ease: "power4.out", immediateRender: false }, 0.2);
       tl.set("#week", { clipPath: "none" }, 1.0);
       [1.85, 2.55, 3.1].forEach((t, i) =>
@@ -303,21 +303,35 @@
 
       // ---- Scene 2: book in two taps (4.1 - 8.3)
       cam(4.05, 1200, 0);
-      [0, 1, 2].forEach((i) => tl.to("#p" + i, { x: 0, y: 0, scale: 1, duration: 0.9, ease: "power3.inOut" }, 4.05 + i * 0.05));
+      // The pills spread sideways first and drop last (x and y on different eases), so they never cover each other.
+      [0, 1, 2].forEach((i) => {
+        const t = 4.05 + i * 0.05;
+        tl.to("#p" + i, { x: 0, duration: 0.9, ease: "power3.out" }, t);
+        tl.to("#p" + i, { y: 0, duration: 0.9, ease: "power2.in" }, t);
+        tl.to("#p" + i, { scale: 1, duration: 0.9, ease: "power3.inOut" }, t);
+      });
       // Lead: the phone slides up as the camera arrives.
       tl.fromTo("#ph", { y: 80 }, { y: 0, duration: 0.8, ease: "power4.out", immediateRender: false }, 4.1);
       wordsIn("#h2", 4.5);
       tap(600, 248 + 160 + 38, 6.0);
-      // The class screen grows out of the row that was tapped.
-      // It turns opaque in 0.1s so the two screens never show through each other.
-      tl.fromTo("#scB", { opacity: 0, scale: 0.94, transformOrigin: "50% 186px" }, { opacity: 1, duration: 0.1, ease: "none", immediateRender: false }, 6.1);
-      tl.to("#scB", { scale: 1, duration: 0.45, ease: "power4.out" }, 6.1);
-      tap(600, 248 + 594 + 29, 7.1);
-      tl.to("#booked", { opacity: 1, duration: 0.2 }, 7.15);
-      checkOff(0, 600, 248 + 594 + 29, 7.3);
+      // The class screen opens out of the row that was tapped (an iris). It is opaque the whole time,
+      // so the two screens never show through each other.
+      tl.set("#scB", { opacity: 1, clipPath: "circle(30px at 50% 186px)" }, 6.1);
+      tl.to("#scB", { clipPath: "circle(800px at 50% 186px)", duration: 0.45, ease: "power3.out" }, 6.1);
+      tl.set("#scB", { clipPath: "none" }, 6.6);
+      // Push in on the proof: the button grows to 40% of the frame's width and moves up to the middle.
+      // The headline leaves first, so nothing sits on top of the bigger phone.
+      // It lands before the tap, holds, and the pull back flows straight into the pan to the next panel.
+      wordsOut("#h2", 6.3);
+      tl.set("#world", { transformOrigin: "1800px 871px" }, 6.4);
+      tl.to("#world", { scale: 1.55, y: -271, duration: 0.8, ease: "power3.inOut" }, 6.4);
+      tap(600, 248 + 594 + 29, 7.3);
+      tl.set("#booked", { opacity: 1 }, 7.36);
+      // The check leaves from the button's right end, so it never covers "You're booked".
+      checkOff(0, 790, 600, 7.6);
+      tl.to("#world", { scale: 1, duration: 0.9, ease: "power3.inOut" }, 7.75);
 
       // ---- Scene 3: see who's paid (8.3 - 11.9)
-      wordsOut("#h2", 8.0);
       cam(8.2, 1200, 1200);
       wordsIn("#h3", 8.6);
       // The table arrives with its rows already on it. Lead: the Pending tags flipping to Paid.

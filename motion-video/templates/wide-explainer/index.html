@@ -180,7 +180,10 @@
           tl.set(`#w${i}_${j}`, { backgroundColor: "#2f3b46" }, w[1]);
           if (j > 0) tl.set(`#w${i}_${j - 1}`, { backgroundColor: "rgba(47,59,70,0)" }, w[1]);
         });
-        tl.to("#cap" + i, { opacity: 0, duration: 0.08 }, p.end);
+        // Leave before the next page arrives, so two pages never show at once.
+        const next = CAPTIONS[i + 1];
+        const out = next ? Math.min(p.end, next.words[0][1] - 0.05) - 0.08 : p.end;
+        tl.to("#cap" + i, { opacity: 0, duration: 0.08 }, out);
       });
 
       // Scene 1: spreadsheets pile up (0 - 3.8)
@@ -191,27 +194,36 @@
       tl.fromTo("#flag", { opacity: 0, scale: 0.9, transformOrigin: "100% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "power4.out", immediateRender: false }, 2.9);
 
       // Transition 1 -> 2: zoom through
-      tl.to("#s1", { scale: 1.25, opacity: 0, duration: 0.45, ease: "power2.in" }, 3.7);
-      // Lead: the calendar grows out of the zoom.
-      // It fades in only once the pile is mostly gone, so the two never sit on each other.
-      tl.fromTo("#s2", { opacity: 0, scale: 0.94 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, 4.15);
-      tl.to("#s2", { scale: 1, duration: 0.7, ease: "power4.out" }, 4.15);
+      // The camera flies into the pile and keeps going; the calendar (the lead) comes out of the same move.
+      // The two swap in 0.1s at the fastest frame, so it reads as one zoom, not a dissolve.
+      tl.to("#s1", { scale: 2.6, duration: 0.5, ease: "power3.in" }, 3.7);
+      tl.to("#s1", { opacity: 0, duration: 0.1, ease: "none" }, 4.1);
+      tl.fromTo("#s2", { opacity: 0, scale: 0.8 }, { opacity: 1, duration: 0.1, ease: "none", immediateRender: false }, 4.12);
+      tl.to("#s2", { scale: 1, duration: 0.75, ease: "power4.out" }, 4.12);
       tl.set("#s1", { visibility: "hidden" }, 4.3);
 
       // Scene 2: one shared calendar (3.8 - 8.2)
       // Events sharpen into their slots in three groups (shifts, swaps, classes), gaps shrinking.
       [[0, 4.95], [1, 5.07], [2, 5.16], [3, 5.8], [4, 5.92], [5, 6.25], [6, 6.37], [7, 6.46]].forEach(([i, t]) =>
         tl.fromTo("#ev" + i, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power4.out", immediateRender: false }, t));
-      tl.to("#team", { opacity: 1, duration: 0.45, ease: "power2.out" }, 6.9);
+      tl.to("#team", { opacity: 1, duration: 0.45, ease: "power2.out" }, 6.4);
+      // Push in on the proof: the first swap card grows to about 37% of the frame's width at the centre,
+      // holds, then pulls back before the wipe.
+      tl.set("#s2", { transformOrigin: "673.5px 430px" }, 6.3);
+      tl.to("#s2", { scale: 3, x: 286.5, y: 110, duration: 0.7, ease: "power3.inOut" }, 6.3);
+      tl.to("#s2", { scale: 1, x: 0, y: 0, duration: 0.65, ease: "power3.inOut" }, 7.3);
 
       // Transition 2 -> end card: brand circle wipe
       tl.to("#wipe", { scale: 1, duration: 0.6, ease: "power3.in" }, 7.95);
       tl.to("#end", { opacity: 1, duration: 0.01 }, 8.55);
       tl.set("#s2", { visibility: "hidden" }, 8.6);
       // Lead: the logo uncovers upward (a mask). The CTA grows down from under it.
-      tl.fromTo("#logo", { opacity: 0, y: 24, clipPath: "inset(-30px -30px 100% -30px)" },
-        { opacity: 1, y: 0, clipPath: "inset(-30px -30px -30px -30px)", duration: 0.7, ease: "power4.out", immediateRender: false }, 8.6);
-      tl.set("#logo", { clipPath: "none" }, 9.3);
+      // The mask runs on an even ease so the uncover reads; the rise lands soft on power4.out.
+      // px on both ends (the logo row is 130px tall), so GSAP interpolates the mask evenly.
+      tl.set("#logo", { opacity: 1, clipPath: "inset(-30px -30px 190px -30px)" }, 8.6);
+      tl.to("#logo", { clipPath: "inset(-30px -30px -30px -30px)", duration: 0.75, ease: "power2.inOut" }, 8.6);
+      tl.fromTo("#logo", { y: 30 }, { y: 0, duration: 0.8, ease: "power4.out", immediateRender: false }, 8.6);
+      tl.set("#logo", { clipPath: "none" }, 9.4);
       tl.fromTo("#cta", { opacity: 0, scale: 0.92, transformOrigin: "50% 0%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "power4.out", immediateRender: false }, 8.9);
 
       // CTA click with confetti
