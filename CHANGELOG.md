@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. Versions follow
 [Semantic Versioning](https://semver.org). This file is maintained by release-please.
 
+## [0.14.0](https://github.com/Hypelocal-Dev/motion-video-skills/compare/v0.13.0...v0.14.0) (2026-12-22)
+
+
+### Features
+
+* add a critic pass and nine taste rules ([#37](https://github.com/Hypelocal-Dev/motion-video-skills/issues/37)) ([14c28f0](https://github.com/Hypelocal-Dev/motion-video-skills/commit/14c28f0b4497dbfb27fdf3dd2a1e865ab2c1698c))
+
 ## [0.13.0](https://github.com/Hypelocal-Dev/motion-video-skills/compare/v0.12.0...v0.13.0) (2026-12-02)
 
 
