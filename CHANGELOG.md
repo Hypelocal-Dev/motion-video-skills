@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. Versions follow
 [Semantic Versioning](https://semver.org). This file is maintained by release-please.
 
+## [0.13.0](https://github.com/Hypelocal-Dev/motion-video-skills/compare/v0.12.0...v0.13.0) (2026-12-02)
+
+
+### Features
+
+* search Envato and approved public-domain libraries for b-roll and images ([#35](https://github.com/Hypelocal-Dev/motion-video-skills/issues/35)) ([e2f0028](https://github.com/Hypelocal-Dev/motion-video-skills/commit/e2f00284cbf01d87810d05e525ceb098a7c297ed))
+
 ## [0.12.0](https://github.com/Hypelocal-Dev/motion-video-skills/compare/v0.11.0...v0.12.0) (2026-12-01)
 
 
