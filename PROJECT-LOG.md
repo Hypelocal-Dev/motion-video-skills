@@ -2,7 +2,7 @@
 type: dev-log
 title: Project Log
 description: Chronological development log for motion-video-skills.
-timestamp: 2026-12-02T13:41:44Z
+timestamp: 2026-12-22T14:17:35Z
 ---
 
 # Project Log
@@ -10,6 +10,32 @@ timestamp: 2026-12-02T13:41:44Z
 Development notes for motion-video-skills. The newest entry is first. Keep 5 entries at most. Older entries move to `PROJECT-LOG-ARCHIVE.md`.
 
 ---
+
+## 2026-12-22
+
+### Completed
+
+- Released v0.13.0 (pull request #36, opened by hand from release-please's branch). The post-merge Release run tagged it and attached the sample renders.
+- Critic pass in `video-qa`: after the first draft render, a fresh agent sees only the brief, the contact sheet, the motion strips and the taste rules. It lists the weakest moments worst first, with timestamps and the rule each breaks. The builder fixes, renders again and asks a new critic. Two rounds at most; what is left goes in the handover report. Added motion strips (12 frames across each main move) as a QA step, and both to the handover checklist. The `motion-video` QA step now runs it.
+- Nine taste rules in `motion-techniques`, with their scope (all nine for demos, explainers, heroes and end cards; rules 5 to 9 for footage ads) and a credit line. Replaced "Kinetic headlines" and "Motion blur (experimental)"; lowered the overshoot range to `back.out(1.2–1.4)`. The `motion-video` plan step now writes the client's own look and the one big moment to `NOTES.md`.
+- Templates under taste rules 4 to 6: each scene has one lead with its own entrance (mask, slide, blur, grow from the tap), headline words sharpen from a blur and land still, group gaps shrink, nothing scales up from below 0.9, and overshoot is gone where no tap caused the move. Fixed two old bugs the critic found: the wide end card's logo and CTA showed before their entrance, and the zoom into the calendar showed both scenes at once. First critic run: two rounds, useful. It found 3 bugs I had introduced and 2 old ones. Round two still marks the class-screen cross-fade, the dock pills bunching, the missing push-in (rule 3), the logo pop and the zoom transition as broken, so the PR is not merged.
+- Five critic follow-ups (Trent: fix all five): the class screen opens as an iris from the tapped row, the dock pills spread sideways before they drop, both templates push in on the proof and pull back, the logo mask uses px on both ends (mixed % and px made masks reveal late and pop), and the pile zooms through into the calendar. Caption pages no longer overlap. After two critic rounds, fixed: the tap overlap, the pills, square-loop's push and the zoom through. Not fixed: the wide explainer's push and pull still read as a whip, and its logo still arrives with the CTA. Not merged.
+- Both templates start neutral: slate and gray tokens, a flat background, no glows, no violet gradients or violet-tinted shadows. Every `back.out` is 1.4 or less (was up to 2).
+- Verified: HyperFrames CLI 0.10.61 supports `data-motion-blur="on"`. The hyperframes skill's `references/motion.md`, `look.md` and `review.md` exist upstream in plugin 0.10.61. Lint 0 errors on both templates, `style_check.py` passed on both, draft renders at 30fps read on contact sheets (no violet, no overlaps, text intact), square-loop loop check PASS at 91.5 dB. `validate.py` and markdownlint passed.
+
+### Next Steps
+
+1. Trent reviews and merges the critic and taste rules pull request.
+2. Bring the generators under the same caps: `clips_make.py` and `tutorial_gen.py` still use `back.out` up to 2.2, and `tutorial_gen.py` draws glows.
+3. Use the critic on the next real video and check that two rounds is the right limit.
+4. Phase 4: restyle `edit_video.html` under the house style.
+
+### Decisions
+
+- One critic: taste rule 8's "agent that didn't build the scene" is the video-qa critic, so there is one two-round limit.
+- A new critic agent each round, with the same inputs, so round two isn't anchored on round one.
+- Rule 1 now says not to ship a starter template's neutral grays as the finished look, because the templates no longer carry violet.
+- The engine-notes rule says what to do when the files are missing: the copy of the hyperframes plugin on Trent's Mac (0.8.181) predates them.
 
 ## 2026-12-02
 

@@ -21,35 +21,31 @@
       @font-face { font-family: "Allo"; src: url("assets/fonts/AlloVariableFriendly.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
       /* ---- Brand tokens: change these first */
       :root {
-        --brand: #6c4cf5;
-        --brand-soft: #efeafe;
-        --ink: #1b1733;
-        --navy: #221a52;
-        --gray: #57537a;
-        --muted: #77739a;
+        --brand: #2f3b46;
+        --brand-soft: #e9ecee;
+        --ink: #16191d;
+        --navy: #1f252b;
+        --gray: #59616a;
+        --muted: #7b838c;
         --green: #138a55;
         --green-bg: #def5ea;
         --amber: #8a5a00;
         --amber-bg: #fff1cc;
-        --line: #e9e6f5;
-        --soft: #f7f6fd;
-        --bg-1: #f8f7fe;
-        --bg-2: #ebe8fb;
+        --line: #e4e6e8;
+        --soft: #f6f7f8;
+        --bg: #f3f4f5;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1200px; height: 1200px; overflow: hidden; background: var(--bg-2); }
-      #root { position: relative; width: 1200px; height: 1200px; overflow: hidden; font-family: "Allo", sans-serif; color: var(--navy); background: var(--bg-2); }
-      .bg { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 800px at 600px 560px, var(--bg-1) 0%, var(--bg-2) 100%); }
-      .glow { position: absolute; border-radius: 50%; filter: blur(90px); }
-      .glow.g1 { width: 620px; height: 520px; left: 760px; top: -140px; background: rgba(150, 120, 255, 0.28); }
-      .glow.g2 { width: 560px; height: 480px; left: -200px; top: 820px; background: rgba(255, 170, 210, 0.18); }
+      html, body { width: 1200px; height: 1200px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1200px; height: 1200px; overflow: hidden; font-family: "Allo", sans-serif; color: var(--navy); background: var(--bg); }
+      .bg { position: absolute; inset: 0; background: var(--bg); }
 
       #world { position: absolute; left: 0; top: 0; width: 3600px; height: 3600px; transform-origin: 0 0; }
       .panel { position: absolute; width: 1200px; height: 1200px; }
-      .card { position: absolute; background: #fff; border-radius: 28px; box-shadow: 0 30px 70px rgba(50, 30, 140, 0.13); overflow: hidden; }
+      .card { position: absolute; background: #fff; border-radius: 28px; box-shadow: 0 30px 70px rgba(20, 25, 30, 0.13); overflow: hidden; }
       .tbar { height: 60px; display: flex; align-items: center; padding: 0 24px; gap: 16px; border-bottom: 2px solid var(--line); font-size: 22px; font-weight: 700; }
       .dots3 { display: flex; gap: 8px; }
-      .dots3 i { width: 13px; height: 13px; border-radius: 50%; background: #d9d5ea; }
+      .dots3 i { width: 13px; height: 13px; border-radius: 50%; background: #d6dade; }
       .chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 18px; font-size: 17px; font-weight: 700; white-space: nowrap; }
       .pend { background: var(--amber-bg); color: var(--amber); } .paid { background: var(--green-bg); color: var(--green); }
       .av { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none; }
@@ -59,16 +55,16 @@
 
       /* checklist dock */
       .pill { position: absolute; top: 1010px; width: 330px; height: 92px; border-radius: 46px; background: #fff; border: 3px solid var(--line);
-        box-shadow: 0 18px 40px rgba(50, 30, 140, 0.12); transform-origin: 0 0; z-index: 6; }
+        box-shadow: 0 18px 40px rgba(20, 25, 30, 0.12); transform-origin: 0 0; z-index: 6; }
       .pill .pi { position: absolute; left: 16px; top: 15px; width: 56px; height: 56px; border-radius: 50%; background: var(--brand-soft); display: flex; align-items: center; justify-content: center; }
       .pill .pi svg { width: 30px; height: 30px; }
       .pill b { position: absolute; left: 86px; top: 0; height: 86px; display: flex; align-items: center; font-size: 28px; font-weight: 700; }
-      .pill .pc { position: absolute; right: 20px; top: 21px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid #cfcbe3; }
+      .pill .pc { position: absolute; right: 20px; top: 21px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid #cdd2d6; }
       .pill .pcf { position: absolute; left: -3px; top: -3px; width: 44px; height: 44px; border-radius: 50%; background: var(--brand); display: flex; align-items: center; justify-content: center; }
       .pill .ring { position: absolute; inset: -3px; border-radius: 46px; border: 3px solid var(--brand); }
       #p0 { left: 81px; } #p1 { left: 435px; } #p2 { left: 789px; }
       #fly { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--brand); z-index: 7;
-        display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(108, 76, 245, 0.45); }
+        display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(47, 59, 70, 0.45); }
       .ck { width: 26px; height: 26px; }
 
       /* P1 week */
@@ -82,21 +78,21 @@
       .cls i { display: block; font-style: normal; font-size: 16px; font-weight: 400; color: var(--gray); }
 
       /* phones */
-      .phone { position: absolute; border-radius: 56px; background: #1d1a2e; padding: 12px; box-shadow: 0 40px 80px rgba(30, 20, 90, 0.25); }
-      .screen { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: #f5f4fb; }
-      .notch { position: absolute; left: 50%; top: 12px; width: 100px; height: 28px; margin-left: -50px; border-radius: 14px; background: #1d1a2e; z-index: 5; }
-      .sc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #f5f4fb; }
+      .phone { position: absolute; border-radius: 56px; background: #1b1f24; padding: 12px; box-shadow: 0 40px 80px rgba(20, 25, 30, 0.22); }
+      .screen { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: #f6f7f8; }
+      .notch { position: absolute; left: 50%; top: 12px; width: 100px; height: 28px; margin-left: -50px; border-radius: 14px; background: #1b1f24; z-index: 5; }
+      .sc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #f6f7f8; }
       .ptop { height: 140px; background: var(--brand); padding: 56px 22px 0; color: #fff; }
       .ptop b { display: block; font-size: 24px; font-weight: 700; }
-      .ptop i { display: block; font-style: normal; font-size: 16px; font-weight: 400; color: #ddd4ff; margin-top: 2px; }
+      .ptop i { display: block; font-style: normal; font-size: 16px; font-weight: 400; color: #d5dbe0; margin-top: 2px; }
       .prow { position: absolute; left: 18px; width: 310px; height: 76px; border-radius: 16px; background: #fff; padding: 12px 14px; }
       .prow b { display: block; font-size: 19px; font-weight: 700; color: var(--ink); }
       .prow i { display: block; font-style: normal; font-size: 15px; font-weight: 400; color: var(--gray); margin-top: 2px; }
       .pbtn { position: absolute; left: 18px; width: 310px; height: 58px; border-radius: 29px; background: var(--brand); color: #fff; font-size: 20px; font-weight: 700; overflow: hidden; }
       .pbtn div { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
       .pbtn .ok { background: #1fb465; }
-      .tap { position: absolute; left: 0; top: 0; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: rgba(108, 76, 245, 0.28); border: 3px solid rgba(108, 76, 245, 0.6); z-index: 9; }
-      #hero { height: 210px; background: linear-gradient(135deg, #8a6bff, #ff8fb8); padding: 70px 22px 0; color: #fff; }
+      .tap { position: absolute; left: 0; top: 0; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: rgba(47, 59, 70, 0.28); border: 3px solid rgba(47, 59, 70, 0.6); z-index: 9; }
+      #hero { height: 210px; background: var(--brand); padding: 70px 22px 0; color: #fff; }
       #hero b { display: block; font-size: 30px; font-weight: 700; }
       #hero i { display: block; font-style: normal; font-size: 17px; font-weight: 400; margin-top: 4px; }
 
@@ -113,21 +109,21 @@
       .tr .c3 .chip { position: absolute; left: 14px; top: 0; }
 
       /* P4 reminders */
-      .note { position: absolute; left: 14px; width: 318px; height: 96px; border-radius: 22px; background: rgba(255, 255, 255, 0.92); padding: 14px 16px; box-shadow: 0 10px 24px rgba(30, 20, 90, 0.12); }
+      .note { position: absolute; left: 14px; width: 318px; height: 96px; border-radius: 22px; background: rgba(255, 255, 255, 0.92); padding: 14px 16px; box-shadow: 0 10px 24px rgba(20, 25, 30, 0.12); }
       .note b { display: block; font-size: 17px; font-weight: 700; color: var(--ink); }
       .note i { display: block; font-style: normal; font-size: 16px; font-weight: 400; color: var(--gray); margin-top: 4px; line-height: 1.3; }
-      #lock { background: linear-gradient(160deg, #3b2b8f, #8a5bd6); }
+      #lock { background: var(--navy); }
       #lock .time { position: absolute; left: 0; right: 0; top: 70px; text-align: center; color: #fff; font-size: 64px; font-weight: 700; }
       #room { left: 560px; top: 300px; width: 580px; height: 560px; padding: 28px; }
       #room h3 { font-size: 30px; font-weight: 700; }
       #room p { font-size: 19px; font-weight: 400; color: var(--muted); margin-top: 4px; }
       #seats { position: absolute; left: 28px; top: 150px; width: 524px; display: flex; flex-wrap: wrap; gap: 16px; }
-      .seat { position: relative; width: 74px; height: 74px; border-radius: 50%; background: var(--soft); border: 3px dashed #d3cfe6; }
+      .seat { position: relative; width: 74px; height: 74px; border-radius: 50%; background: var(--soft); border: 3px dashed #cfd4d8; }
       .seat .on { position: absolute; inset: -3px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
       #cnt { position: absolute; left: 28px; bottom: 28px; font-size: 24px; font-weight: 700; }
 
       /* P5 end */
-      #mark { position: absolute; left: 50%; top: 300px; width: 150px; height: 150px; margin-left: -75px; border-radius: 40px; background: var(--brand); display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 50px rgba(108, 76, 245, 0.35); }
+      #mark { position: absolute; left: 50%; top: 300px; width: 150px; height: 150px; margin-left: -75px; border-radius: 40px; background: var(--brand); display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 50px rgba(47, 59, 70, 0.35); }
       #mark svg { width: 86px; height: 86px; }
       #word { position: absolute; left: 0; right: 0; top: 480px; text-align: center; font-size: 96px; font-weight: 700; letter-spacing: -0.04em; }
       #tag { text-wrap: balance; position: absolute; left: 150px; width: 900px; top: 640px; text-align: center; font-size: 48px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--gray); }
@@ -146,8 +142,6 @@
       <audio id="vo5" data-start="16.1" data-duration="3.63" data-track-index="1" src="assets/vo/l5.wav"></audio>
 
       <div class="bg"></div>
-      <div class="glow g1"></div>
-      <div class="glow g2"></div>
 
       <div id="world">
         <!-- P1: the week ahead -->
@@ -219,12 +213,12 @@
       <div class="hl" id="h4"></div>
 
       <!-- checklist dock: label, icon -->
-      <div class="pill" id="p0"><div class="pi"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="#6c4cf5" stroke-width="2.2"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5" fill="none" stroke="#6c4cf5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>Booked</b><div class="pc"><div class="pcf" id="f0"><svg class="ck" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="ring" id="r0"></div></div>
-      <div class="pill" id="p1"><div class="pi"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="3" fill="none" stroke="#6c4cf5" stroke-width="2.2"/><path d="M2.5 10.5h19M6.5 15h4" stroke="#6c4cf5" stroke-width="2.2" stroke-linecap="round"/></svg></div><b>Paid</b><div class="pc"><div class="pcf" id="f1"><svg class="ck" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="ring" id="r1"></div></div>
-      <div class="pill" id="p2"><div class="pi"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z" fill="none" stroke="#6c4cf5" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 20.5h4" stroke="#6c4cf5" stroke-width="2.2" stroke-linecap="round"/></svg></div><b>Reminded</b><div class="pc"><div class="pcf" id="f2"><svg class="ck" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="ring" id="r2"></div></div>
+      <div class="pill" id="p0"><div class="pi"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="#2f3b46" stroke-width="2.2"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5" fill="none" stroke="#2f3b46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>Booked</b><div class="pc"><div class="pcf" id="f0"><svg class="ck" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="ring" id="r0"></div></div>
+      <div class="pill" id="p1"><div class="pi"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="3" fill="none" stroke="#2f3b46" stroke-width="2.2"/><path d="M2.5 10.5h19M6.5 15h4" stroke="#2f3b46" stroke-width="2.2" stroke-linecap="round"/></svg></div><b>Paid</b><div class="pc"><div class="pcf" id="f1"><svg class="ck" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="ring" id="r1"></div></div>
+      <div class="pill" id="p2"><div class="pi"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z" fill="none" stroke="#2f3b46" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 20.5h4" stroke="#2f3b46" stroke-width="2.2" stroke-linecap="round"/></svg></div><b>Reminded</b><div class="pc"><div class="pcf" id="f2"><svg class="ck" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="ring" id="r2"></div></div>
       <div id="fly"><svg class="ck" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
-      <div id="veil"><div class="bg"></div><div class="glow g1"></div><div class="glow g2"></div></div>
+      <div id="veil"><div class="bg"></div></div>
     </div>
 
     <script>
@@ -234,14 +228,14 @@
       document.getElementById("classes").innerHTML = CLASSES.map((c) =>
         `<div class="cls"><div class="day">${c[0]}<em>${c[1]}</em></div><div><b>${c[2]}</b><i>${c[3]}</i></div></div>`).join("");
 
-      const PAYMENTS = [["JR", "Jess Rivera", "Sunrise Yoga", "#efeafe", "#6c4cf5"], ["AK", "Amir Khan", "Core Flow", "#def5ea", "#138a55"],
+      const PAYMENTS = [["JR", "Jess Rivera", "Sunrise Yoga", "#e9ecee", "#2f3b46"], ["AK", "Amir Khan", "Core Flow", "#def5ea", "#138a55"],
         ["LP", "Lena Park", "Evening Stretch", "#fff1cc", "#8a5a00"], ["TB", "Tom Baker", "Power Pilates", "#ffe4ef", "#b4235f"],
         ["NS", "Nia Scott", "Sunrise Yoga", "#e3ecff", "#2a45c8"]];
       document.getElementById("rows").innerHTML = PAYMENTS.map((r, i) =>
         `<div class="tr"><div class="c1"><div class="av" style="background:${r[3]};color:${r[4]}">${r[0]}</div>${r[1]}</div><div class="c2">${r[2]}</div>` +
         `<div class="c3"><span class="chip pend" id="pa${i}">Pending</span><span class="chip paid" id="pb${i}">Paid</span></div></div>`).join("");
 
-      const SEAT_COLORS = [["#efeafe", "#6c4cf5"], ["#def5ea", "#138a55"], ["#fff1cc", "#8a5a00"], ["#ffe4ef", "#b4235f"]];
+      const SEAT_COLORS = [["#e9ecee", "#2f3b46"], ["#def5ea", "#138a55"], ["#fff1cc", "#8a5a00"], ["#ffe4ef", "#b4235f"]];
       document.getElementById("seats").innerHTML = Array.from({ length: 12 }, (_, i) => {
         const [bg, fg] = SEAT_COLORS[i % 4];
         return `<div class="seat"><div class="on" id="seat${i}" style="background:${bg};color:${fg}">${String.fromCharCode(65 + i)}</div></div>`;
@@ -258,11 +252,19 @@
       // ---- Timeline helpers
       const tl = gsap.timeline({ paused: true });
       const cam = (t, x, y, d = 0.85) => tl.to("#world", { x: -x, y: -y, duration: d, ease: "power3.inOut" }, t);
-      function wordsIn(sel, t, stagger = 0.06) {
-        tl.fromTo(sel + " span", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger, ease: "power3.out", immediateRender: false }, t);
+      // Group gaps shrink (0.1s, 0.082s, 0.067s ...), never equal steps.
+      function gaps(n, first = 0.1, ratio = 0.82, min = 0.045) {
+        const at = [0];
+        for (let i = 1, g = first; i < n; i++, g = Math.max(min, g * ratio)) at.push(at[i - 1] + g);
+        return at;
+      }
+      // Headline words sharpen from a blur and land dead still; they leave the same way, faster.
+      function wordsIn(sel, t, first = 0.1) {
+        const at = gaps(document.querySelectorAll(sel + " span").length, first);
+        tl.fromTo(sel + " span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, stagger: (i) => at[i], ease: "power4.out", immediateRender: false }, t);
       }
       function wordsOut(sel, t) {
-        tl.to(sel + " span", { y: -30, opacity: 0, duration: 0.3, stagger: 0.02, ease: "power2.in" }, t);
+        tl.to(sel + " span", { opacity: 0, filter: "blur(6px)", duration: 0.26, stagger: 0.02, ease: "power3.in" }, t);
       }
       function tap(x, y, t) {
         tl.fromTo("#tap1", { x, y, scale: 0.4, opacity: 0.9 }, { scale: 1.3, opacity: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, t);
@@ -271,50 +273,71 @@
       const PILL_CHECK = [[366, 1056], [720, 1056], [1074, 1056]];
       function checkOff(i, x, y, t) {
         const [tx, ty] = PILL_CHECK[i];
-        tl.set("#fly", { x, y, scale: 0, opacity: 1 }, t);
-        tl.to("#fly", { scale: 1, duration: 0.18, ease: "power2.out" }, t);
+        tl.set("#fly", { x, y, scale: 0.9, opacity: 0 }, t);
+        tl.to("#fly", { scale: 1, opacity: 1, duration: 0.18, ease: "power2.out" }, t);
         tl.to("#fly", { x: tx, duration: 0.42, ease: "power2.inOut" }, t + 0.1);
         tl.to("#fly", { y: ty, duration: 0.42, ease: "power3.in" }, t + 0.1);
         tl.to("#fly", { scale: 0.8, opacity: 0, duration: 0.1 }, t + 0.5);
-        tl.fromTo("#f" + i, { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, t + 0.5);
+        tl.fromTo("#f" + i, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out", immediateRender: false }, t + 0.5);
         tl.to("#r" + i, { opacity: 1, duration: 0.25 }, t + 0.5);
       }
 
       // ---- Initial states (gsap.set, so frame 0 renders them)
       gsap.set("#world", { x: 0, y: 0 });
-      gsap.set(["#week", ".cls", ".hl span", "#tag span", ".pill .ring", "#fly", "#tap1"], { opacity: 0 });
-      gsap.set(".pcf", { scale: 0 });
-      gsap.set(["#scB", "#booked", ".tr", "[id^=pb]", ".note", ".seat .on", "#room", "#mark", "#word"], { opacity: 0 });
+      gsap.set(["#week", ".hl span", "#tag span", ".pill .ring", "#fly", "#tap1"], { opacity: 0 });
+      gsap.set(".pcf", { opacity: 0, scale: 0.9 });
+      gsap.set(["#scB", "#booked", "[id^=pb]", ".note", ".seat .on", "#room", "#mark", "#word"], { opacity: 0 });
       // pills start stacked beside the week card, larger, then fly to the dock
       const S1 = [[650, 380], [650, 530], [650, 680]];
       const DOCK = [81, 435, 789];
       [0, 1, 2].forEach((i) => gsap.set("#p" + i, { x: S1[i][0] - DOCK[i], y: S1[i][1] - 1010, scale: 1.3, opacity: 0 }));
 
       // ---- Scene 1: the week ahead (0 - 4.1)
-      tl.fromTo("#week", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", immediateRender: false }, 0.2);
-      tl.to(".cls", { opacity: 1, duration: 0.4, stagger: 0.1, ease: "power2.out" }, 0.5);
+      // Lead: the week card uncovers top to bottom with its classes already on it (a mask).
+      // The negative insets leave room for the card's shadow; the clip is cleared once it lands.
+      tl.fromTo("#week", { opacity: 0, clipPath: "inset(-80px -80px 680px -80px round 28px)" },
+        { opacity: 1, clipPath: "inset(-80px -80px -120px -80px round 28px)", duration: 0.8, ease: "power4.out", immediateRender: false }, 0.2);
+      tl.set("#week", { clipPath: "none" }, 1.0);
       [1.85, 2.55, 3.1].forEach((t, i) =>
-        tl.fromTo("#p" + i, { opacity: 0, x: S1[i][0] - DOCK[i] + 60 }, { opacity: 1, x: S1[i][0] - DOCK[i], duration: 0.5, ease: "power3.out", immediateRender: false }, t));
+        tl.fromTo("#p" + i, { opacity: 0, x: S1[i][0] - DOCK[i] + 40 }, { opacity: 1, x: S1[i][0] - DOCK[i], duration: 0.5, ease: "power3.out", immediateRender: false }, t));
 
       // ---- Scene 2: book in two taps (4.1 - 8.3)
       cam(4.05, 1200, 0);
-      [0, 1, 2].forEach((i) => tl.to("#p" + i, { x: 0, y: 0, scale: 1, duration: 0.9, ease: "power3.inOut" }, 4.05 + i * 0.05));
-      tl.fromTo("#ph", { y: 80 }, { y: 0, duration: 0.85, ease: "power3.out", immediateRender: false }, 4.1);
+      // The pills spread sideways first and drop last (x and y on different eases), so they never cover each other.
+      [0, 1, 2].forEach((i) => {
+        const t = 4.05 + i * 0.05;
+        tl.to("#p" + i, { x: 0, duration: 0.9, ease: "power3.out" }, t);
+        tl.to("#p" + i, { y: 0, duration: 0.9, ease: "power2.in" }, t);
+        tl.to("#p" + i, { scale: 1, duration: 0.9, ease: "power3.inOut" }, t);
+      });
+      // Lead: the phone slides up as the camera arrives.
+      tl.fromTo("#ph", { y: 80 }, { y: 0, duration: 0.8, ease: "power4.out", immediateRender: false }, 4.1);
       wordsIn("#h2", 4.5);
       tap(600, 248 + 160 + 38, 6.0);
-      tl.fromTo("#scB", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, 6.1);
-      tap(600, 248 + 594 + 29, 7.1);
-      tl.to("#booked", { opacity: 1, duration: 0.2 }, 7.15);
-      checkOff(0, 600, 248 + 594 + 29, 7.3);
+      // The class screen opens out of the row that was tapped (an iris). It is opaque the whole time,
+      // so the two screens never show through each other.
+      tl.set("#scB", { opacity: 1, clipPath: "circle(30px at 50% 186px)" }, 6.1);
+      tl.to("#scB", { clipPath: "circle(800px at 50% 186px)", duration: 0.45, ease: "power3.out" }, 6.1);
+      tl.set("#scB", { clipPath: "none" }, 6.6);
+      // Push in on the proof: the button grows to 40% of the frame's width and moves up to the middle.
+      // The headline leaves first, so nothing sits on top of the bigger phone.
+      // It lands before the tap, holds, and the pull back flows straight into the pan to the next panel.
+      wordsOut("#h2", 6.3);
+      tl.set("#world", { transformOrigin: "1800px 871px" }, 6.4);
+      tl.to("#world", { scale: 1.55, y: -271, duration: 0.8, ease: "power3.inOut" }, 6.4);
+      tap(600, 248 + 594 + 29, 7.3);
+      tl.set("#booked", { opacity: 1 }, 7.36);
+      // The check leaves from the button's right end, so it never covers "You're booked".
+      checkOff(0, 790, 600, 7.6);
+      tl.to("#world", { scale: 1, duration: 0.9, ease: "power3.inOut" }, 7.75);
 
       // ---- Scene 3: see who's paid (8.3 - 11.9)
-      wordsOut("#h2", 8.0);
       cam(8.2, 1200, 1200);
       wordsIn("#h3", 8.6);
-      tl.fromTo(".tr", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.07, ease: "power3.out", immediateRender: false }, 8.6);
+      // The table arrives with its rows already on it. Lead: the Pending tags flipping to Paid.
       [9.3, 9.65, 10.0, 10.35].forEach((t, i) => {
-        tl.to("#pa" + i, { opacity: 0, duration: 0.15 }, t);
-        tl.fromTo("#pb" + i, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, t);
+        tl.to("#pa" + i, { opacity: 0, duration: 0.06 }, t);
+        tl.fromTo("#pb" + i, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out", immediateRender: false }, t + 0.05);
         tl.set("#npaid", { textContent: String(19 + i) }, t);
         tl.set("#npend", { textContent: String(5 - i) }, t);
       });
@@ -324,21 +347,24 @@
       wordsOut("#h3", 11.6);
       cam(11.8, 2400, 1200);
       wordsIn("#h4", 12.2);
-      tl.fromTo("#room", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 12.3);
-      tl.fromTo("#n0", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 12.7);
-      tl.fromTo("#n1", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 13.3);
+      // Lead: the reminders slide down from the top of the phone. The room is support and moves less.
+      tl.fromTo("#room", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 12.3);
+      tl.fromTo("#n0", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out", immediateRender: false }, 12.7);
+      tl.fromTo("#n1", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out", immediateRender: false }, 13.3);
+      const SEATS = gaps(11, 0.17, 0.88, 0.06);
       for (let i = 0; i < 11; i++) {
-        tl.fromTo("#seat" + i, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 13.6 + i * 0.12);
-        tl.set("#cnt", { textContent: `${i + 1} of 12` }, 13.6 + i * 0.12);
+        tl.fromTo("#seat" + i, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out", immediateRender: false }, 13.6 + SEATS[i]);
+        tl.set("#cnt", { textContent: `${i + 1} of 12` }, 13.6 + SEATS[i]);
       }
       checkOff(2, 305, 248 + 210 + 48, 14.95);
 
       // ---- Scene 5: end frame (15.8 - 22)
       wordsOut("#h4", 15.5);
       cam(15.7, 2400, 2400);
-      tl.fromTo("#mark", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)", immediateRender: false }, 16.1);
-      tl.fromTo("#word", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 16.3);
-      wordsIn("#tag", 17.0, 0.07);
+      // Lead: the mark sharpens from a blur. The wordmark follows, moving less.
+      tl.fromTo("#mark", { opacity: 0, scale: 0.92, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.75, ease: "power4.out", immediateRender: false }, 16.1);
+      tl.fromTo("#word", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out", immediateRender: false }, 16.35);
+      wordsIn("#tag", 17.0, 0.09);
       tl.to("#veil", { opacity: 1, duration: 0.4, ease: "power1.in" }, 21.5);
 
       window.__timelines = window.__timelines || {};

@@ -77,6 +77,9 @@ Write a table before building: scene, start and end, VO line, on-screen text, an
 moment that proves the line (a check-off, a tag flipping, a count updating). Put each
 proof a beat after the word it proves.
 
+Before the table, read the **Taste rules** in the motion-techniques skill. Write the
+client's own look (rule 1) and the one big moment (rule 2) in `NOTES.md`.
+
 ## 6. Sound bed
 
 Use the **sound-bed** skill. Plan the bed against your scene cuts so the hits land on
@@ -105,8 +108,10 @@ Read the template's `TEMPLATE.md`. Then:
 
 ## 8. QA
 
-Use the **video-qa** skill. Draft-render at 30fps, look at contact sheets, fix, and
-repeat. Then do the final render at 60fps, with the loop and loudness checks.
+Use the **video-qa** skill. Draft-render at 30fps, look at contact sheets and motion
+strips, then run its critic pass: a fresh agent that sees only the brief, the frames and
+the taste rules lists the weakest moments, and you fix them (two rounds at most). Then do
+the final render at 60fps, with the loop and loudness checks.
 
 ## 9. Edit with the person
 
