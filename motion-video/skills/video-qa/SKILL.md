@@ -1,6 +1,6 @@
 ---
 name: video-qa
-description: Check a rendered motion video before handing it over. Use after any HyperFrames render, before delivering a video, or when someone reports a visual or audio problem. Covers lint, draft renders, contact sheets, loop seams, loudness and the delivery checklist.
+description: Check a rendered motion video before handing it over. Use after any HyperFrames render, before delivering a video, or when someone reports a visual or audio problem. Covers lint, draft renders, contact sheets, motion strips, the critic pass, loop seams, loudness and the delivery checklist.
 ---
 
 # Video QA
@@ -24,8 +24,49 @@ Scripts are in `<base dir>/../../scripts` (call it `$MV`).
 
    Pick the frame just after each entrance, each check-off and each transition, plus the
    first and last frames. Then read the sheet.
-5. Fix and repeat. Re-render only what you need to check, and re-check the frames that
+5. **Motion strips** (taste rule 8 in the motion-techniques skill). For each main move,
+   tile 12 frames across it, one strip per move:
+
+   ```bash
+   $MV/contact_sheet.py renders/draft.mp4 --cols 6 -o renders/strip-hero.png \
+     --times 6.0,6.06,6.12,6.18,6.24,6.3,6.36,6.42,6.48,6.54,6.6,6.66
+   ```
+
+   Look for jumps, two states showing at once and text still moving after it lands.
+6. **Critic.** Run the critic pass below.
+7. Fix and repeat. Re-render only what you need to check, and re-check the frames that
    changed.
+
+## Critic pass
+
+You built the video, so you see what you meant, not what is on screen. A critic that
+didn't build it catches what is weak, not only what is broken. Run it after the first
+draft render of every video built from a brief.
+
+1. **Start a fresh agent** that took no part in the build (a subagent, if your host has
+   one). Give it only:
+   - the brief, as the person gave it;
+   - the contact sheet and the motion strips, with the timestamps of each frame;
+   - the taste rules (the "Taste rules" section of `<base dir>/../motion-techniques/SKILL.md`) and
+     `<base dir>/../motion-video/references/house-style.md`, plus the client's brand kit
+     if there is one.
+
+   Don't give it your reasoning, your timeline table, `NOTES.md` decisions or the
+   composition code.
+2. **Ask it to act as a picky motion director** seeing the video once, on a phone. It
+   lists the weakest moments, worst first, one line each:
+   `t=4.2s · where · problem · rule it breaks`. It doesn't score the video and doesn't
+   edit anything.
+3. **Fix** the lines worth fixing, worst first. Render the draft again, make new sheets
+   and strips for what changed, and give them to a new critic agent with the same inputs.
+4. **Stop after two rounds.** Whatever is still weak goes in the handover report with
+   its timestamp.
+
+On a footage edit (tutorial-edit, clips, or an ad cut from real footage), the critic
+judges taste rules 5 to 9 only. If your host can't start a separate agent, do the pass
+yourself from only those inputs, and say so in the report.
+
+This is the only critic. Taste rule 8 uses it too, so there is one two-round limit, not two.
 
 ## What to look for on every sheet
 
@@ -53,6 +94,8 @@ $MV/loudness.py renders/<Name>.mp4          # about -14 to -12 LUFS
 
 - [ ] Lint has 0 errors, and you can say what each remaining warning is.
 - [ ] Contact sheets checked for every scene and transition.
+- [ ] Motion strips checked for each main move.
+- [ ] Critic pass run (two rounds at most). Its unfixed lines are in the report.
 - [ ] Loop check passes (looping videos).
 - [ ] Loudness is in range.
 - [ ] `NOTES.md` is updated.

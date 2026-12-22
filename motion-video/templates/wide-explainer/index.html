@@ -18,22 +18,22 @@
     <style>
       @font-face { font-family: "Allo"; src: url("assets/fonts/AlloVariableFriendly.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
       :root {
-        --brand: #6c4cf5;
-        --brand-deep: #2c1d7a;
-        --ink: #1b1733;
-        --navy: #221a52;
-        --gray: #57537a;
-        --line: #e9e6f5;
-        --soft: #f7f6fd;
+        --brand: #2f3b46;
+        --brand-deep: #1f252b;
+        --ink: #16191d;
+        --navy: #1f252b;
+        --gray: #59616a;
+        --line: #e4e6e8;
+        --soft: #f6f7f8;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #ebe8fb; }
-      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Allo", sans-serif; color: var(--navy); background: #ebe8fb; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f3f4f5; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Allo", sans-serif; color: var(--navy); background: #f3f4f5; }
       .scene { position: absolute; inset: 0; }
-      .bg { position: absolute; inset: 0; background: radial-gradient(ellipse 1300px 900px at 900px 480px, #f8f7fe 0%, #e8e4fb 100%); }
+      .bg { position: absolute; inset: 0; background: #f3f4f5; }
 
       /* scene 1: spreadsheets */
-      .sheet { position: absolute; width: 760px; height: 460px; border-radius: 18px; background: #fff; box-shadow: 0 24px 60px rgba(40, 30, 120, 0.16); overflow: hidden; }
+      .sheet { position: absolute; width: 760px; height: 460px; border-radius: 18px; background: #fff; box-shadow: 0 24px 60px rgba(20, 25, 30, 0.16); overflow: hidden; }
       .sheet .sb { height: 50px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: #eef0f3; font-size: 20px; font-weight: 700; color: #5b6075; }
       .sheet .sb i { width: 22px; height: 22px; border-radius: 5px; background: #2e9e5b; }
       .grid { display: grid; grid-template-columns: repeat(5, 1fr); }
@@ -41,7 +41,7 @@
       .flag { position: absolute; right: 20px; top: 70px; height: 44px; padding: 0 18px; border-radius: 22px; background: #fde4e2; color: #b42318; font-size: 20px; font-weight: 700; display: flex; align-items: center; }
 
       /* scene 2: shared calendar */
-      #cal { position: absolute; left: 260px; top: 120px; width: 1400px; height: 700px; border-radius: 28px; background: #fff; box-shadow: 0 30px 80px rgba(40, 30, 120, 0.14); overflow: hidden; }
+      #cal { position: absolute; left: 260px; top: 120px; width: 1400px; height: 700px; border-radius: 28px; background: #fff; box-shadow: 0 30px 80px rgba(20, 25, 30, 0.14); overflow: hidden; }
       #cal .ch { height: 80px; display: flex; align-items: center; gap: 16px; padding: 0 32px; border-bottom: 2px solid var(--line); font-size: 28px; font-weight: 700; }
       #cal .ch .mk { width: 40px; height: 40px; border-radius: 12px; background: var(--brand); display: flex; align-items: center; justify-content: center; }
       #team { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; color: var(--gray); }
@@ -56,7 +56,7 @@
 
       /* end card */
       #wipe { position: absolute; left: 960px; top: 540px; width: 2400px; height: 2400px; margin: -1200px 0 0 -1200px; border-radius: 50%; background: var(--brand-deep); z-index: 30; }
-      #end { position: absolute; inset: 0; z-index: 31; opacity: 0; background: radial-gradient(ellipse 900px 700px at 1500px 300px, #5a3fe0 0%, transparent 70%), var(--brand-deep); }
+      #end { position: absolute; inset: 0; z-index: 31; opacity: 0; background: var(--brand-deep); }
       #end .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 250px; }
       #logo { display: flex; align-items: center; gap: 24px; font-size: 110px; font-weight: 700; letter-spacing: -0.04em; color: #fff; }
       #logo .mk { width: 130px; height: 130px; border-radius: 36px; background: #fff; display: flex; align-items: center; justify-content: center; }
@@ -67,8 +67,8 @@
 
       /* captions */
       #caps { position: absolute; left: 0; right: 0; top: 900px; height: 72px; z-index: 50; }
-      .cap { position: absolute; left: 50%; top: 0; height: 72px; transform: translateX(-50%); padding: 0 14px; border-radius: 18px; background: rgba(27, 23, 51, 0.92);
-        display: flex; align-items: center; white-space: nowrap; box-shadow: 0 14px 34px rgba(20, 10, 60, 0.25); }
+      .cap { position: absolute; left: 50%; top: 0; height: 72px; transform: translateX(-50%); padding: 0 14px; border-radius: 18px; background: rgba(22, 25, 29, 0.92);
+        display: flex; align-items: center; white-space: nowrap; box-shadow: 0 14px 34px rgba(20, 25, 30, 0.25); }
       .cap span { padding: 4px 6px; margin: 0 1px; border-radius: 9px; font-size: 38px; font-weight: 700; color: #fff; }
     </style>
   </head>
@@ -94,11 +94,11 @@
       <div id="wipe"></div>
       <div id="end">
         <div class="wrap">
-          <div id="logo"><div class="mk"><svg width="76" height="76" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#2c1d7a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Brightdesk</div>
+          <div id="logo"><div class="mk"><svg width="76" height="76" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1f252b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Brightdesk</div>
           <div id="cta">Start free trial</div>
         </div>
         <div id="confetti"></div>
-        <svg class="cursor" id="cur" viewBox="0 0 46 58"><path d="M4 3l0 44 11-10 8 18 8-4-8-17 15-1z" fill="#fff" stroke="#1b1733" stroke-width="3" stroke-linejoin="round"/></svg>
+        <svg class="cursor" id="cur" viewBox="0 0 46 58"><path d="M4 3l0 44 11-10 8 18 8-4-8-17 15-1z" fill="#fff" stroke="#16191d" stroke-width="3" stroke-linejoin="round"/></svg>
       </div>
 
       <div id="caps"></div>
@@ -171,15 +171,15 @@
         const start = p.words[0][1] - 0.05;
         tl.to("#cap" + i, { opacity: 1, duration: 0.08 }, start);
         p.words.forEach((w, j) => {
-          tl.set(`#w${i}_${j}`, { backgroundColor: "#6c4cf5" }, w[1]);
-          if (j > 0) tl.set(`#w${i}_${j - 1}`, { backgroundColor: "rgba(108,76,245,0)" }, w[1]);
+          tl.set(`#w${i}_${j}`, { backgroundColor: "#2f3b46" }, w[1]);
+          if (j > 0) tl.set(`#w${i}_${j - 1}`, { backgroundColor: "rgba(47,59,70,0)" }, w[1]);
         });
         tl.to("#cap" + i, { opacity: 0, duration: 0.08 }, p.end);
       });
 
       // Scene 1: spreadsheets pile up (0 - 3.8)
       tl.fromTo(".sheet", { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.38, ease: "power3.out", immediateRender: false }, 0.3);
-      tl.fromTo("#flag", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, 2.9);
+      tl.fromTo("#flag", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)", immediateRender: false }, 2.9);
 
       // Transition 1 -> 2: zoom through
       tl.to("#s1", { scale: 1.25, opacity: 0, duration: 0.5, ease: "power2.in" }, 3.7);
@@ -196,7 +196,7 @@
       tl.to("#end", { opacity: 1, duration: 0.01 }, 8.55);
       tl.set("#s2", { visibility: "hidden" }, 8.6);
       tl.fromTo("#logo", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 8.6);
-      tl.fromTo("#cta", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, 8.9);
+      tl.fromTo("#cta", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, 8.9);
 
       // CTA click with confetti
       tl.set("#cur", { x: 1300, y: 900, opacity: 1 }, 9.0);

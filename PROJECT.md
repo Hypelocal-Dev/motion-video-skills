@@ -2,7 +2,7 @@
 type: project-state
 title: motion-video-skills
 description: A Claude Code plugin that makes and edits videos with HyperFrames.
-timestamp: 2026-12-02T13:41:44Z
+timestamp: 2026-12-22T14:17:35Z
 ---
 
 # motion-video-skills
@@ -48,9 +48,9 @@ motion-video/                     the plugin (the only folder that ships to user
     motion-video/                 the brief-to-MP4 workflow; routes to the other skills
                                   (references: house-style, shared with tutorial-edit and clips)
     voiceover/ sound-bed/         narration, music beds and loudness
-    video-qa/                     lint, contact sheets, loop and loudness checks, handover checklist
+    video-qa/                     lint, contact sheets, motion strips, critic pass, loop and loudness checks, handover checklist
     video-editor/                 the local notes editor loop
-    motion-techniques/            motion patterns (references: prompt-motion, motionvideo-xyz)
+    motion-techniques/            motion patterns and the nine taste rules (references: prompt-motion, motionvideo-xyz)
     tutorial-edit/                long screen recording to branded tutorial (references: brand, craft, plan-format)
     clips/                        best moments to captioned clips (references: finding-moments)
     archive-media/                asset scan: Envato handoff, public-domain images, NASA, Prelinger, 78s
@@ -158,18 +158,21 @@ Summary only. The full standards live in [CONVENTIONS.md](CONVENTIONS.md).
 - The editor page breaks the planned house style: Inter in its font stack, 9 monospace uses, 57 border declarations, 3 weights and 19 colors.
 - A draft render takes about as long as the video, so long edits are slow.
 - `edit_video.py` uses `fcntl`, so the editor runs on macOS and Linux only.
+- `clips_make.py` and `tutorial_gen.py` break two taste rules: overshoot up to `back.out(2.2)` and glows in tutorial cards.
+- None of the taste rules has been tested on a real client video yet.
 
 ## Current Status
 
-**Phase: 3, Asset Sources** (in review). Phases 1 and 2 are complete.
+**Phase: 4, Editor Restyle** (not started). Phases 1 to 3 are complete; Phase 3 shipped in v0.13.0. The critic pass and taste rules are in review, outside the phase plan.
 
 See [CORE-INSTRUCTIONS.md](CORE-INSTRUCTIONS.md) section 4 for the full roadmap.
 
 ### Next Steps
 
-1. Phase 3: Trent merges the asset sources pull request.
-2. Phase 4: restyle `edit_video.html` under the house style, walk the editor smoke path, and run the code review.
-3. Phase 5: Trent allows GitHub Actions to create pull requests in Hypelocal-Dev.
+1. Trent merges the critic and taste rules pull request.
+2. Bring `clips_make.py` and `tutorial_gen.py` under the taste rules' overshoot cap, and drop the tutorial glows.
+3. Phase 4: restyle `edit_video.html` under the house style, walk the editor smoke path, and run the code review.
+4. Phase 5: Trent allows GitHub Actions to create pull requests in Hypelocal-Dev.
 
 ## References
 
