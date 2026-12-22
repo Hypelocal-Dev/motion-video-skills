@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. Versions follow
 [Semantic Versioning](https://semver.org). This file is maintained by release-please.
 
+## [0.14.1](https://github.com/Hypelocal-Dev/motion-video-skills/compare/v0.14.0...v0.14.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* write ffmpeg times in microseconds so macOS doesn't read them as web addresses ([#39](https://github.com/Hypelocal-Dev/motion-video-skills/issues/39)) ([60f33eb](https://github.com/Hypelocal-Dev/motion-video-skills/commit/60f33eb31e362321335e44da64f7a29c4edfccfa))
+
 ## [0.14.0](https://github.com/Hypelocal-Dev/motion-video-skills/compare/v0.13.0...v0.14.0) (2026-12-22)
 
 
