@@ -207,36 +207,34 @@
       [[0, 4.95], [1, 5.07], [2, 5.16], [3, 5.8], [4, 5.92], [5, 6.25], [6, 6.37], [7, 6.46]].forEach(([i, t]) =>
         tl.fromTo("#ev" + i, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power4.out", immediateRender: false }, t));
       tl.to("#team", { opacity: 1, duration: 0.45, ease: "power2.out" }, 6.4);
-      // Push in on the proof: the first swap card grows to about 37% of the frame's width at the centre,
-      // holds, then pulls back before the wipe.
-      tl.set("#s2", { transformOrigin: "673.5px 430px" }, 6.3);
-      tl.to("#s2", { scale: 3, x: 286.5, y: 110, duration: 0.7, ease: "power3.inOut" }, 6.3);
-      tl.to("#s2", { scale: 1, x: 0, y: 0, duration: 0.65, ease: "power3.inOut" }, 7.3);
+      // Push in on the proof: a slow camera move that brings the first swap card to the centre at 2.2x
+      // (about 27% of the frame's width), holds, then pulls back before the wipe. Gentle eases, long legs.
+      tl.set("#s2", { transformOrigin: "673.5px 430px" }, 6.05);
+      tl.to("#s2", { scale: 2.2, x: 286.5, y: 110, duration: 1.0, ease: "power2.inOut" }, 6.05);
+      tl.to("#s2", { scale: 1, x: 0, y: 0, duration: 0.85, ease: "power2.inOut" }, 7.1);
 
       // Transition 2 -> end card: brand circle wipe
       tl.to("#wipe", { scale: 1, duration: 0.6, ease: "power3.in" }, 7.95);
       tl.to("#end", { opacity: 1, duration: 0.01 }, 8.55);
       tl.set("#s2", { visibility: "hidden" }, 8.6);
-      // Lead: the logo uncovers upward (a mask). The CTA grows down from under it.
-      // The mask runs on an even ease so the uncover reads; the rise lands soft on power4.out.
-      // px on both ends (the logo row is 130px tall), so GSAP interpolates the mask evenly.
-      tl.set("#logo", { opacity: 1, clipPath: "inset(-30px -30px 190px -30px)" }, 8.6);
-      tl.to("#logo", { clipPath: "inset(-30px -30px -30px -30px)", duration: 0.75, ease: "power2.inOut" }, 8.6);
-      tl.fromTo("#logo", { y: 30 }, { y: 0, duration: 0.8, ease: "power4.out", immediateRender: false }, 8.6);
-      tl.set("#logo", { clipPath: "none" }, 9.4);
-      tl.fromTo("#cta", { opacity: 0, scale: 0.92, transformOrigin: "50% 0%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "power4.out", immediateRender: false }, 8.9);
+      // Lead: the logo rises and sharpens from a blur, and lands before anything else moves.
+      // Then the CTA grows down from under it.
+      tl.fromTo("#logo", { opacity: 0, y: 30, filter: "blur(8px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out", immediateRender: false }, 8.6);
+      tl.fromTo("#cta", { opacity: 0, scale: 0.94, transformOrigin: "50% 0%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, 9.3);
 
       // CTA click with confetti
-      tl.set("#cur", { x: 1300, y: 900, opacity: 1 }, 9.0);
-      tl.to("#cur", { x: 985, y: 545, duration: 0.55, ease: "power2.inOut" }, 9.05);
-      tl.to("#cur", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 9.62);
-      tl.to("#cta", { scale: 0.95, duration: 0.08, yoyo: true, repeat: 1 }, 9.62);
+      tl.set("#cur", { x: 1300, y: 900, opacity: 0 }, 9.75);
+      tl.to("#cur", { opacity: 1, duration: 0.15 }, 9.75);
+      tl.to("#cur", { x: 985, y: 545, duration: 0.6, ease: "power2.inOut" }, 9.8);
+      tl.to("#cur", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 10.42);
+      tl.to("#cta", { scale: 0.95, duration: 0.08, yoyo: true, repeat: 1 }, 10.42);
       for (let i = 0; i < 70; i++) {
         const a = rand() * Math.PI * 2, r = 220 + rand() * 380;
         tl.fromTo("#c" + i, { x: 0, y: 0, opacity: 1, rotation: 0 },
-          { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.7 + 260, rotation: rand() * 720 - 360, opacity: 0, duration: 1.6, ease: "power2.out", immediateRender: false }, 9.7);
+          { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.7 + 260, rotation: rand() * 720 - 360, opacity: 0, duration: 1.6, ease: "power2.out", immediateRender: false }, 10.5);
       }
-      tl.to("#cur", { opacity: 0, duration: 0.3 }, 10.6);
+      tl.to("#cur", { opacity: 0, duration: 0.3 }, 11.4);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
