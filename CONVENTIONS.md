@@ -2,7 +2,7 @@
 type: coding-standards
 title: Conventions
 description: Coding standards and generation rules for motion-video-skills.
-timestamp: 2026-12-02T13:39:29Z
+timestamp: 2026-12-22T16:46:56Z
 ---
 
 # motion-video-skills: Coding Conventions
@@ -20,6 +20,7 @@ See [PROJECT.md](PROJECT.md) for the stack, the architecture tree and the servic
 - Parse options with `argparse`, and pass the docstring as the description with `RawDescriptionHelpFormatter`. A script that takes only fixed paths may read `sys.argv`, and it prints its docstring when the paths are missing.
 - Run tools with `subprocess.run` and a list of arguments. Never use `shell=True`.
 - Call ffmpeg and ffprobe with `-v error`. Add `-nostdin` to every new ffmpeg call, so ffmpeg in a background job never waits on the terminal.
+- Pass every `-ss` and `-t` time through `_audio.ffmpeg_time`. macOS can read a bare decimal such as `152.33` as a web address and kill the session.
 - Put helpers shared by several scripts in a file that starts with `_`, such as `_audio.py`. Import from it before you write a new helper.
 - Check for a required tool with `_audio.require(tool)` before you call it.
 - Use `pathlib.Path` for paths.

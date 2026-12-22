@@ -25,16 +25,16 @@ import re
 import subprocess
 import sys
 
-from _audio import require
+from _audio import ffmpeg_time, require
 
 
 def motion(video: str, box: str, start: float | None, end: float | None) -> tuple[list[float], list[float]]:
     x, y, w, h = box.split(",")
     cmd = ["ffmpeg", "-v", "error"]
     if start is not None:
-        cmd += ["-ss", str(start)]
+        cmd += ["-ss", ffmpeg_time(start)]
     if end is not None:
-        cmd += ["-t", str(end - (start or 0))]
+        cmd += ["-t", ffmpeg_time(end - (start or 0))]
     cmd += ["-i", video, "-vf",
             f"crop={w}:{h}:{x}:{y},format=gray,tblend=all_mode=difference,signalstats,metadata=mode=print:key=lavfi.signalstats.YAVG",
             "-an", "-f", "null", "-"]

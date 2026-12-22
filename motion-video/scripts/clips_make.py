@@ -70,7 +70,7 @@ import shutil
 import subprocess
 import sys
 
-from _audio import require
+from _audio import ffmpeg_time, require
 
 SIZES = {"9:16": (1080, 1920), "1:1": (1080, 1080), "16:9": (1920, 1080)}
 THEME = {"ink": "#455CFF", "deep": "#1A33AF", "paper": "#F6F8FF", "dark": "#1F1F2B", "soft": "#9696AE", "head_font": "Allo", "body_font": "Allo",
@@ -211,7 +211,7 @@ def build(spec_dir: str, spec: dict, clip: dict, theme: dict, words) -> str:
         if not (os.path.exists(media) and os.path.exists(sigf) and open(sigf).read() == sig):
             cmd, fl = ["ffmpeg", "-v", "error", "-y"], []
             for i, (a, b) in enumerate(segs):
-                cmd += ["-ss", f"{a}", "-t", f"{b - a}", "-i", src]
+                cmd += ["-ss", ffmpeg_time(a), "-t", ffmpeg_time(b - a), "-i", src]
                 fd = max(0.0, b - a - 0.04)
                 fl.append(f"[{i}:v]setpts=PTS-STARTPTS" + (f",scale=iw*{up}:ih*{up}:flags=lanczos,unsharp=5:5:0.5" if up != 1 else "") + f"[v{i}]")
                 fl.append(f"[{i}:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={fd:.3f}:d=0.04[a{i}]")

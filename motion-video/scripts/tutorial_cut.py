@@ -41,7 +41,7 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
-from _audio import duration, require
+from _audio import duration, ffmpeg_time, require
 
 LEVEL = ("highpass=f=70,acompressor=threshold=-22dB:ratio=3:attack=5:release=150:makeup=2,"
          "loudnorm=I=-14.5:TP=-1.5:LRA=11")
@@ -175,16 +175,17 @@ def cmd_build(args: argparse.Namespace) -> None:
     def render(q: dict) -> str:
         out = os.path.join(tmp, f"p{q['i']:04d}.mp4")
         a, b, dur = q["src_start"], q["src_end"], q["dur"]
-        cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", cut["source"]]
+        cmd = ["ffmpeg", "-y", "-v", "error", "-ss", ffmpeg_time(round(a, 3)), "-t", ffmpeg_time(round(b - a, 3)),
+               "-i", cut["source"]]
         if q["kind"] == "speech":
             fades = f"aresample=48000,afade=t=in:d=0.02,afade=t=out:st={max(0, b - a - 0.03):.3f}:d=0.03"
             cmd += ["-vf", vf, "-af", fades,
                     "-ac", "2"]
         else:
             speed = f"setpts=PTS/{q['rate']}," if q["rate"] != 1 else ""
-            cmd += ["-f", "lavfi", "-t", f"{dur:.3f}", "-i", "anullsrc=r=48000:cl=stereo",
+            cmd += ["-f", "lavfi", "-t", ffmpeg_time(round(dur, 3)), "-i", "anullsrc=r=48000:cl=stereo",
                     "-map", "0:v", "-map", "1:a", "-vf", speed + vf]
-        cmd += ["-t", f"{dur:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-g", "30",
+        cmd += ["-t", ffmpeg_time(round(dur, 3)), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-g", "30",
                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000", out]
         subprocess.run(cmd, check=True)
         return out
