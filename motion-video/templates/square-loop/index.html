@@ -252,11 +252,19 @@
       // ---- Timeline helpers
       const tl = gsap.timeline({ paused: true });
       const cam = (t, x, y, d = 0.85) => tl.to("#world", { x: -x, y: -y, duration: d, ease: "power3.inOut" }, t);
-      function wordsIn(sel, t, stagger = 0.06) {
-        tl.fromTo(sel + " span", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger, ease: "power3.out", immediateRender: false }, t);
+      // Group gaps shrink (0.1s, 0.082s, 0.067s ...), never equal steps.
+      function gaps(n, first = 0.1, ratio = 0.82, min = 0.045) {
+        const at = [0];
+        for (let i = 1, g = first; i < n; i++, g = Math.max(min, g * ratio)) at.push(at[i - 1] + g);
+        return at;
+      }
+      // Headline words sharpen from a blur and land dead still; they leave the same way, faster.
+      function wordsIn(sel, t, first = 0.1) {
+        const at = gaps(document.querySelectorAll(sel + " span").length, first);
+        tl.fromTo(sel + " span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, stagger: (i) => at[i], ease: "power4.out", immediateRender: false }, t);
       }
       function wordsOut(sel, t) {
-        tl.to(sel + " span", { y: -30, opacity: 0, duration: 0.3, stagger: 0.02, ease: "power2.in" }, t);
+        tl.to(sel + " span", { opacity: 0, filter: "blur(6px)", duration: 0.26, stagger: 0.02, ease: "power3.in" }, t);
       }
       function tap(x, y, t) {
         tl.fromTo("#tap1", { x, y, scale: 0.4, opacity: 0.9 }, { scale: 1.3, opacity: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, t);
@@ -265,38 +273,45 @@
       const PILL_CHECK = [[366, 1056], [720, 1056], [1074, 1056]];
       function checkOff(i, x, y, t) {
         const [tx, ty] = PILL_CHECK[i];
-        tl.set("#fly", { x, y, scale: 0, opacity: 1 }, t);
-        tl.to("#fly", { scale: 1, duration: 0.18, ease: "power2.out" }, t);
+        tl.set("#fly", { x, y, scale: 0.9, opacity: 0 }, t);
+        tl.to("#fly", { scale: 1, opacity: 1, duration: 0.18, ease: "power2.out" }, t);
         tl.to("#fly", { x: tx, duration: 0.42, ease: "power2.inOut" }, t + 0.1);
         tl.to("#fly", { y: ty, duration: 0.42, ease: "power3.in" }, t + 0.1);
         tl.to("#fly", { scale: 0.8, opacity: 0, duration: 0.1 }, t + 0.5);
-        tl.fromTo("#f" + i, { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(1.4)", immediateRender: false }, t + 0.5);
+        tl.fromTo("#f" + i, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out", immediateRender: false }, t + 0.5);
         tl.to("#r" + i, { opacity: 1, duration: 0.25 }, t + 0.5);
       }
 
       // ---- Initial states (gsap.set, so frame 0 renders them)
       gsap.set("#world", { x: 0, y: 0 });
-      gsap.set(["#week", ".cls", ".hl span", "#tag span", ".pill .ring", "#fly", "#tap1"], { opacity: 0 });
-      gsap.set(".pcf", { scale: 0 });
-      gsap.set(["#scB", "#booked", ".tr", "[id^=pb]", ".note", ".seat .on", "#room", "#mark", "#word"], { opacity: 0 });
+      gsap.set(["#week", ".hl span", "#tag span", ".pill .ring", "#fly", "#tap1"], { opacity: 0 });
+      gsap.set(".pcf", { opacity: 0, scale: 0.9 });
+      gsap.set(["#scB", "#booked", "[id^=pb]", ".note", ".seat .on", "#room", "#mark", "#word"], { opacity: 0 });
       // pills start stacked beside the week card, larger, then fly to the dock
       const S1 = [[650, 380], [650, 530], [650, 680]];
       const DOCK = [81, 435, 789];
       [0, 1, 2].forEach((i) => gsap.set("#p" + i, { x: S1[i][0] - DOCK[i], y: S1[i][1] - 1010, scale: 1.3, opacity: 0 }));
 
       // ---- Scene 1: the week ahead (0 - 4.1)
-      tl.fromTo("#week", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", immediateRender: false }, 0.2);
-      tl.to(".cls", { opacity: 1, duration: 0.4, stagger: 0.1, ease: "power2.out" }, 0.5);
+      // Lead: the week card uncovers top to bottom with its classes already on it (a mask).
+      // The negative insets leave room for the card's shadow; the clip is cleared once it lands.
+      tl.fromTo("#week", { opacity: 0, clipPath: "inset(-80px -80px 100% -80px round 28px)" },
+        { opacity: 1, clipPath: "inset(-80px -80px -120px -80px round 28px)", duration: 0.8, ease: "power4.out", immediateRender: false }, 0.2);
+      tl.set("#week", { clipPath: "none" }, 1.0);
       [1.85, 2.55, 3.1].forEach((t, i) =>
-        tl.fromTo("#p" + i, { opacity: 0, x: S1[i][0] - DOCK[i] + 60 }, { opacity: 1, x: S1[i][0] - DOCK[i], duration: 0.5, ease: "power3.out", immediateRender: false }, t));
+        tl.fromTo("#p" + i, { opacity: 0, x: S1[i][0] - DOCK[i] + 40 }, { opacity: 1, x: S1[i][0] - DOCK[i], duration: 0.5, ease: "power3.out", immediateRender: false }, t));
 
       // ---- Scene 2: book in two taps (4.1 - 8.3)
       cam(4.05, 1200, 0);
       [0, 1, 2].forEach((i) => tl.to("#p" + i, { x: 0, y: 0, scale: 1, duration: 0.9, ease: "power3.inOut" }, 4.05 + i * 0.05));
-      tl.fromTo("#ph", { y: 80 }, { y: 0, duration: 0.85, ease: "power3.out", immediateRender: false }, 4.1);
+      // Lead: the phone slides up as the camera arrives.
+      tl.fromTo("#ph", { y: 80 }, { y: 0, duration: 0.8, ease: "power4.out", immediateRender: false }, 4.1);
       wordsIn("#h2", 4.5);
       tap(600, 248 + 160 + 38, 6.0);
-      tl.fromTo("#scB", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, 6.1);
+      // The class screen grows out of the row that was tapped.
+      // It turns opaque in 0.1s so the two screens never show through each other.
+      tl.fromTo("#scB", { opacity: 0, scale: 0.94, transformOrigin: "50% 186px" }, { opacity: 1, duration: 0.1, ease: "none", immediateRender: false }, 6.1);
+      tl.to("#scB", { scale: 1, duration: 0.45, ease: "power4.out" }, 6.1);
       tap(600, 248 + 594 + 29, 7.1);
       tl.to("#booked", { opacity: 1, duration: 0.2 }, 7.15);
       checkOff(0, 600, 248 + 594 + 29, 7.3);
@@ -305,10 +320,10 @@
       wordsOut("#h2", 8.0);
       cam(8.2, 1200, 1200);
       wordsIn("#h3", 8.6);
-      tl.fromTo(".tr", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.07, ease: "power3.out", immediateRender: false }, 8.6);
+      // The table arrives with its rows already on it. Lead: the Pending tags flipping to Paid.
       [9.3, 9.65, 10.0, 10.35].forEach((t, i) => {
-        tl.to("#pa" + i, { opacity: 0, duration: 0.15 }, t);
-        tl.fromTo("#pb" + i, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, t);
+        tl.to("#pa" + i, { opacity: 0, duration: 0.06 }, t);
+        tl.fromTo("#pb" + i, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out", immediateRender: false }, t + 0.05);
         tl.set("#npaid", { textContent: String(19 + i) }, t);
         tl.set("#npend", { textContent: String(5 - i) }, t);
       });
@@ -318,21 +333,24 @@
       wordsOut("#h3", 11.6);
       cam(11.8, 2400, 1200);
       wordsIn("#h4", 12.2);
-      tl.fromTo("#room", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 12.3);
-      tl.fromTo("#n0", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 12.7);
-      tl.fromTo("#n1", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 13.3);
+      // Lead: the reminders slide down from the top of the phone. The room is support and moves less.
+      tl.fromTo("#room", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 12.3);
+      tl.fromTo("#n0", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out", immediateRender: false }, 12.7);
+      tl.fromTo("#n1", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out", immediateRender: false }, 13.3);
+      const SEATS = gaps(11, 0.17, 0.88, 0.06);
       for (let i = 0; i < 11; i++) {
-        tl.fromTo("#seat" + i, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, 13.6 + i * 0.12);
-        tl.set("#cnt", { textContent: `${i + 1} of 12` }, 13.6 + i * 0.12);
+        tl.fromTo("#seat" + i, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out", immediateRender: false }, 13.6 + SEATS[i]);
+        tl.set("#cnt", { textContent: `${i + 1} of 12` }, 13.6 + SEATS[i]);
       }
       checkOff(2, 305, 248 + 210 + 48, 14.95);
 
       // ---- Scene 5: end frame (15.8 - 22)
       wordsOut("#h4", 15.5);
       cam(15.7, 2400, 2400);
-      tl.fromTo("#mark", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)", immediateRender: false }, 16.1);
-      tl.fromTo("#word", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 16.3);
-      wordsIn("#tag", 17.0, 0.07);
+      // Lead: the mark sharpens from a blur. The wordmark follows, moving less.
+      tl.fromTo("#mark", { opacity: 0, scale: 0.92, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.75, ease: "power4.out", immediateRender: false }, 16.1);
+      tl.fromTo("#word", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out", immediateRender: false }, 16.35);
+      wordsIn("#tag", 17.0, 0.09);
       tl.to("#veil", { opacity: 1, duration: 0.4, ease: "power1.in" }, 21.5);
 
       window.__timelines = window.__timelines || {};
