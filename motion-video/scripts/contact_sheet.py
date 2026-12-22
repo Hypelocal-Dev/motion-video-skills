@@ -15,7 +15,7 @@ import os
 import subprocess
 import tempfile
 
-from _audio import duration, require
+from _audio import duration, ffmpeg_time, require
 
 
 def main() -> None:
@@ -44,7 +44,7 @@ def main() -> None:
         for i, t in enumerate(times):
             f = os.path.join(tmp, f"{i:03d}.png")
             subprocess.run(
-                ["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(t), "-i", args.video, "-frames:v", "1",
+                ["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", ffmpeg_time(t), "-i", args.video, "-frames:v", "1",
                  "-vf", f"scale={args.width}:-2", f],
                 check=True,
             )

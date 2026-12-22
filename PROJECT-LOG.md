@@ -2,7 +2,7 @@
 type: dev-log
 title: Project Log
 description: Chronological development log for motion-video-skills.
-timestamp: 2026-12-22T14:17:35Z
+timestamp: 2026-12-22T16:46:56Z
 ---
 
 # Project Log
@@ -21,6 +21,8 @@ Development notes for motion-video-skills. The newest entry is first. Keep 5 ent
 - Templates under taste rules 4 to 6: each scene has one lead with its own entrance (mask, slide, blur, grow from the tap), headline words sharpen from a blur and land still, group gaps shrink, nothing scales up from below 0.9, and overshoot is gone where no tap caused the move. Fixed two old bugs the critic found: the wide end card's logo and CTA showed before their entrance, and the zoom into the calendar showed both scenes at once. First critic run: two rounds, useful. It found 3 bugs I had introduced and 2 old ones. Round two still marks the class-screen cross-fade, the dock pills bunching, the missing push-in (rule 3), the logo pop and the zoom transition as broken, so the PR is not merged.
 - Five critic follow-ups (Trent: fix all five): the class screen opens as an iris from the tapped row, the dock pills spread sideways before they drop, both templates push in on the proof and pull back, the logo mask uses px on both ends (mixed % and px made masks reveal late and pop), and the pile zooms through into the calendar. Caption pages no longer overlap. After two critic rounds, fixed: the tap overlap, the pills, square-loop's push and the zoom through. Not fixed: the wide explainer's push and pull still read as a whip, and its logo still arrives with the CTA. Not merged.
 - Both templates start neutral: slate and gray tokens, a flat background, no glows, no violet gradients or violet-tinted shadows. Every `back.out` is 1.4 or less (was up to 2).
+- Fixed a false malware block. macOS XProtect killed `contact_sheet.py` and the Claude session running it at the frame 152.33s. The likely cause: `-ss 152.33` can be read as the web address 152.0.0.33, which partly matches the Mac's scam-site list. macOS hides the address it blocked, so this isn't proven. A new helper, `_audio.ffmpeg_time`, writes times as whole microseconds (`152330000us`). It is used in `contact_sheet.py`, `loop_check.py`, `clips_make.py`, `clips_speakers.py`, `clips_track.py`, `tutorial_cut.py` and `archive_media.py`.
+- Verified the time fix: old and new scripts gave identical output on generated 30 and 29.97 fps clips. The new contact sheet ran at 152.33s with no XProtect lookup or block in the system log. `validate.py`, ruff, markdownlint and `style_check.py` passed. shellcheck isn't installed here, and no Bash file changed.
 - Verified: HyperFrames CLI 0.10.61 supports `data-motion-blur="on"`. The hyperframes skill's `references/motion.md`, `look.md` and `review.md` exist upstream in plugin 0.10.61. Lint 0 errors on both templates, `style_check.py` passed on both, draft renders at 30fps read on contact sheets (no violet, no overlaps, text intact), square-loop loop check PASS at 91.5 dB. `validate.py` and markdownlint passed.
 
 ### Next Steps
@@ -29,9 +31,11 @@ Development notes for motion-video-skills. The newest entry is first. Keep 5 ent
 2. Bring the generators under the same caps: `clips_make.py` and `tutorial_gen.py` still use `back.out` up to 2.2, and `tutorial_gen.py` draws glows.
 3. Use the critic on the next real video and check that two rounds is the right limit.
 4. Phase 4: restyle `edit_video.html` under the house style.
+5. Fix the two older bugs found while testing: `contact_sheet.py` with one frame, and `clips_speakers.py` with no readings.
 
 ### Decisions
 
+- ffmpeg times are whole microseconds, not milliseconds. Milliseconds picked the wrong frame in 12 of 82 checks at 29.97 fps.
 - One critic: taste rule 8's "agent that didn't build the scene" is the video-qa critic, so there is one two-round limit.
 - A new critic agent each round, with the same inputs, so round two isn't anchored on round one.
 - Rule 1 now says not to ship a starter template's neutral grays as the finished look, because the templates no longer carry violet.

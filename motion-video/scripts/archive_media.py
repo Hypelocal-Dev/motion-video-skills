@@ -48,7 +48,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urlencode
 
-from _audio import require
+from _audio import ffmpeg_time, require
 
 API = "https://archive.org"
 OPENVERSE = "https://api.openverse.org/v1"
@@ -376,10 +376,10 @@ def convert(src: str, out: Path, is_video: bool, start: float | None, end: float
     if src.startswith("http"):
         cmd += ["-user_agent", UA["User-Agent"]]
     if start is not None:
-        cmd += ["-ss", str(start)]
+        cmd += ["-ss", ffmpeg_time(start)]
     cmd += ["-i", src]
     if end is not None:
-        cmd += ["-t", str(end - (start or 0))]
+        cmd += ["-t", ffmpeg_time(end - (start or 0))]
     if is_video:
         # Re-encode so the cut lands on the exact frame. Archival sound is usually noise, so drop it.
         cmd += ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-an", str(out)]

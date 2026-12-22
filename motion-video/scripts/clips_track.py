@@ -24,6 +24,7 @@ import subprocess
 import sys
 
 import numpy as np
+from _audio import ffmpeg_time
 
 FPS = 4
 SW = 320  # analysis width
@@ -31,7 +32,7 @@ SW = 320  # analysis width
 
 def frames(video, a, b, top):
     w, h = SW, round(SW * 9 / 16)
-    cmd = ["ffmpeg", "-v", "error", "-ss", f"{a}", "-t", f"{b - a}", "-i", video, "-vf",
+    cmd = ["ffmpeg", "-v", "error", "-ss", ffmpeg_time(a), "-t", ffmpeg_time(b - a), "-i", video, "-vf",
            f"fps={FPS},scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     raw = subprocess.run(cmd, capture_output=True, check=True).stdout
     n = len(raw) // (w * h * 3)
@@ -142,7 +143,7 @@ def sheet(video, segs, out, win, top, path):
         for p in out:
             if acc <= p[0] < acc + (sb - sa) and abs(p[0] * 2 - round(p[0] * 2)) < 1e-6 and round(p[0] * 2) % 4 == 0:
                 x0 = max(0, min(p[1] - win // 2, 1280 - win))
-                ins += ["-ss", f"{sa + p[0] - acc}", "-i", video]
+                ins += ["-ss", ffmpeg_time(sa + p[0] - acc), "-i", video]
                 box_ = f"drawbox=x={x0}:y=0:w={win}:h={top}:color=yellow@0.9:t=6"
                 filt.append(f"[{n}:v]trim=end_frame=1,{box_},scale=320:-2[f{n}]")
                 n += 1

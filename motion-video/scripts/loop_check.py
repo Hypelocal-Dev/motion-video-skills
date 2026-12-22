@@ -17,7 +17,7 @@ import subprocess
 import sys
 import tempfile
 
-from _audio import duration, require
+from _audio import duration, ffmpeg_time, require
 
 
 def main() -> None:
@@ -31,7 +31,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         first, last = os.path.join(tmp, "first.png"), os.path.join(tmp, "last.png")
         for t, f in ((0, first), (last_t, last)):
-            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(t), "-i", args.video,
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", ffmpeg_time(t), "-i", args.video,
                             "-frames:v", "1", f], check=True)
             if not os.path.exists(f):
                 sys.exit(f"could not grab a frame at {t:.2f}s")

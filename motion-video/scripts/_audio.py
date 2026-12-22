@@ -23,6 +23,16 @@ def duration(path: str) -> float:
     return float(out)
 
 
+def ffmpeg_time(seconds: float) -> str:
+    """A time for ffmpeg's -ss and -t, in whole microseconds: 152.33 becomes "152330000us".
+
+    Never pass a bare decimal. macOS can read "152.33" as the web address 152.0.0.33. If that
+    address is on its scam-site list, it kills the script and the Claude session that ran it.
+    Microseconds are ffmpeg's own unit, so no frame shifts. Milliseconds miss frames at 29.97 fps.
+    """
+    return f"{round(seconds * 1_000_000)}us"
+
+
 def read_mono(path: str, rate: int = 16000) -> array.array:
     """Decode any audio/video file to mono signed 16-bit samples."""
     require("ffmpeg")

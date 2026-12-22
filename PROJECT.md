@@ -2,7 +2,7 @@
 type: project-state
 title: motion-video-skills
 description: A Claude Code plugin that makes and edits videos with HyperFrames.
-timestamp: 2026-12-22T14:17:35Z
+timestamp: 2026-12-22T16:46:56Z
 ---
 
 # motion-video-skills
@@ -151,6 +151,9 @@ Summary only. The full standards live in [CONVENTIONS.md](CONVENTIONS.md).
 - Envato's MCP server is a proof of concept, and Envato can change it.
 - The NASA credit check is strict. It sends any credit beyond NASA and its centers (such as STScI or a university) to a manual check.
 - Older `CHANGELOG.md` entries link to `tjdotwal/motion-video-skills`. release-please owns that file, and GitHub redirects the links.
+- Some scripts still take a bare decimal on the command line, such as `--start 152.33`. macOS could read one as a web address, the way it did with ffmpeg's `-ss`. It hasn't happened yet.
+- `contact_sheet.py` crashes when it gets one frame (`--times 0`), because ffmpeg's `xstack` needs two inputs. The `motion-video` skill suggests that command.
+- `clips_speakers.py` gets no readings with ffmpeg 8.1.1: it runs ffmpeg with `-v error`, which hides the lines it reads.
 - 9 scripts call ffmpeg without `-nostdin`. The rule applies to new calls only.
 - Tutorial cards use 11 type sizes against the house limit of 4.
 - Some house graphics still use pill shapes: the clips tag, the tutorial caption chips and the square-loop checklist.
